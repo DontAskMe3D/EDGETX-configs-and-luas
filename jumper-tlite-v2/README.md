@@ -12,6 +12,7 @@ Passende Betaflight-Presets: [betaflight-presets](https://github.com/DontAskMe3D
 | --- | --- |
 | **ELRS Presets** | Race, Freestyle oder Long Range auf Knopfdruck, darunter jede Einstellung einzeln |
 | **Finder Drohne** | Verlorene Drohne suchen: Töne nach Signalstärke, letzte Position, QR-Code fürs Handy |
+| **Spickzettel** | Drohnenregeln, Sendeleistungen und Videokanäle ohne Internet: Deutschland und elf weitere Länder |
 | **ELRS-Intern / ELRS-Extern** | Schaltet das Modell auf das interne oder externe Modul um |
 | **ELRS WLAN / ELRS Bluetooth** | Startet WLAN oder den Bluetooth-Joystick im Sendemodul |
 | **gpslog** (Telemetrie) | Schreibt Flüge als GPX und merkt sich die letzte Position für den Finder |
@@ -48,6 +49,16 @@ Darunter stehen die Einzelwerte. Bei verbundener Drohne kommen dazu:
 - Die Presets ändern Rates und Tune **nicht** mit.
 
 Das Skript nutzt MSP über CRSF. Die Befehle sind im Quelltext von Betaflight 4.4.2, 2025.12.1 und 2026.12.1 nachgelesen.
+
+## Spickzettel
+
+![Spickzettel](bilder/spickzettel.png)
+
+- Drehrad blättert zeilenweise, **ENT** seitenweise, **RTN** geht zurück.
+- Die Texte sind einfache Dateien in `SCRIPTS/TOOLS/REGELN`, höchstens 24 Zeichen je Zeile, `#` macht eine Überschrift.
+- **Stick-Befehle** startet das Tool `sticks.lua` ([Stick Commands](https://github.com/DHaacke/Mambo-Tango)), das hier nicht beiliegt.
+- Stand 29.12.2026, ohne Gewähr. Für Belgien und Polen waren die Behördenseiten nicht lesbar, diese Angaben sind mit `*` markiert.
+- Die Presets **Freestyle** und **Long Range** stellen den Videosender auf die stärkste Stufe. In der EU sind ohne Amateurfunk-Zulassung nur 25 mW EIRP erlaubt.
 
 ## Finder Drohne
 

@@ -1,0 +1,68 @@
+#Erlaubt: 5725-5875 MHz
+ok = ganz im Band
+Rand = Mitte im Band,
+Signal ragt heraus
+NEIN = verboten
+#Tipp
+Allein: R4, R5 oder R6
+Zu dritt: R4, R5, R6
+#R (Raceband)
+R1  5658 MHz  NEIN
+R2  5695 MHz  NEIN
+R3  5732 MHz  Rand
+R4  5769 MHz  ok
+R5  5806 MHz  ok
+R6  5843 MHz  ok
+R7  5880 MHz  NEIN
+R8  5917 MHz  NEIN
+#F (Fatshark)
+F1  5740 MHz  ok
+F2  5760 MHz  ok
+F3  5780 MHz  ok
+F4  5800 MHz  ok
+F5  5820 MHz  ok
+F6  5840 MHz  ok
+F7  5860 MHz  ok
+F8  5880 MHz  NEIN
+#A (Boscam A)
+A1  5865 MHz  Rand
+A2  5845 MHz  ok
+A3  5825 MHz  ok
+A4  5805 MHz  ok
+A5  5785 MHz  ok
+A6  5765 MHz  ok
+A7  5745 MHz  ok
+A8  5725 MHz  NEIN
+#B (Boscam B)
+B1  5733 MHz  Rand
+B2  5752 MHz  ok
+B3  5771 MHz  ok
+B4  5790 MHz  ok
+B5  5809 MHz  ok
+B6  5828 MHz  ok
+B7  5847 MHz  ok
+B8  5866 MHz  Rand
+#E (Boscam E)
+E1  5705 MHz  NEIN
+E2  5685 MHz  NEIN
+E3  5665 MHz  NEIN
+E4  5645 MHz  NEIN
+E5  5885 MHz  NEIN
+E6  5905 MHz  NEIN
+E7  5925 MHz  NEIN
+E8  5945 MHz  NEIN
+#Digital
+HDZero: R, F und E wie
+oben
+DJI, Walksnail: eigene
+Kanaele. Region
+Europa/CE und 25 mW
+waehlen
+#Rechnung
+ok heisst: 14 MHz Platz
+bis zum Bandrand (reicht
+fuer 27 MHz breites
+Signal)
+#Stand 29.12.2026
+Ohne Gewaehr. Vor Ort
+zaehlt das Gesetz.

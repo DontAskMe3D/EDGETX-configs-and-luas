@@ -1,0 +1,45 @@
+#Merke
+EIRP = Sender plus
+Antenne. 25 mW mit
+2-dBi-Antenne sind schon
+40 mW EIRP!
+#Video 5,8 GHz
+25 mW EIRP (14 dBm)
+nur 5725-5875 MHz
+#ELRS 2,4 GHz
+100 mW EIRP (20 dBm)
+2400-2483,5 MHz
+Nur mit Stoerschutz: in
+ELRS die Fassung mit LBT
+(CE)
+#ELRS 868 MHz
+25 mW ERP
+868,0-868,6 und
+868,7-869,2 MHz mit
+Stoerschutz oder kurzer
+Sendezeit (1 % / 0,1 %)
+500 mW ERP nur
+869,4-869,65 MHz (10 %)
+915 MHz (FCC): nicht
+fuer Europa
+#WLAN-Video 5 GHz
+Drohnen: 5170-5250 MHz,
+200 mW EIRP. 5250-5725
+MHz ist fuer Drohnen
+verboten
+#Mehr Leistung?
+Nur mit Amateurfunk-
+Zulassung und nach deren
+Regeln
+#Gilt wo?
+Tabelle: Deutschland.
+Die Grundwerte 5,8 und
+2,4 GHz sind EU-weit
+gleich (EU 2025/105).
+Schweiz: BAKOM fragen
+#Quelle
+Bundesnetzagentur Vfg
+91/2025, 136/2022
+#Stand 29.12.2026
+Ohne Gewaehr. Vor Ort
+zaehlt das Gesetz.

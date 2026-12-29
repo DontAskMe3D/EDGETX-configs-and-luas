@@ -1,0 +1,56 @@
+#Gilt in
+EU, Island, Norwegen,
+Liechtenstein, Schweiz
+#Eigenbau unter 250 g
+A1, wenn unter 19 m/s
+(68 km/h). Sonst A3. Mit
+Kamera: Betreiber
+registrieren.
+#Eigenbau ab 250 g
+A3: keine Unbeteiligten
+im Flugbereich, 150 m zu
+Wohn-, Gewerbe-,
+Industrie- und
+Erholungsgebieten
+#Immer
+- hoechstens 120 m ueber
+  Grund
+- Drohne in Sichtweite
+- FPV: Beobachter neben
+  dir
+- nie ueber
+  Menschenmengen
+- bemannte Flugzeuge
+  haben Vorrang
+#Papiere
+- einmal registrieren,
+  im Wohnsitzland. Gilt
+  in allen Laendern oben
+- A1/A3-Nachweis gilt
+  ueberall
+- Nummer an der Drohne.
+  Die 3 Zeichen nach dem
+  Strich sind geheim
+- Versicherung und Alter
+  regelt jedes Land.
+  Standard: 16 Jahre
+#Fernkennung (Remote ID)
+Pflicht bei Klassen C1,
+C2, C3. Eigenbau: nein.
+Achtung Frankreich ab
+800 g
+#Geplant
+Die EASA schlaegt vor:
+Registrierung und Remote
+ID ab 100 g. Noch kein
+Gesetz (Vorschlag
+9/2026)
+#Anderes Land
+easa.europa.eu,
+"National Aviation
+Authorities"
+#Quelle
+EASA, EU 2019/947
+#Stand 29.12.2026
+Ohne Gewaehr. Vor Ort
+zaehlt das Gesetz.
