@@ -10,7 +10,8 @@ page, sound, started = 1, true, nil
 nextPing, tries, asked = 0, 0, 0
 -- avg, slow, best: geglaettetes Signal in dBm; beep: letzter Ton
 -- orig: Leistung vor der Suche, want: gewuenschte Leistung; je { pwr, dyn }
--- pos: { lat, lon, live, when, v = km/h, h = Richtung, alt = m, t = s ohne neuen Punkt }
+-- pos: { lat, lon, live, when, v = km/h, h = Richtung, alt = m ueber Start oder nil,
+--      t = s ohne neuen Punkt }; base: Sensorwert "Alt" beim Armen, vom Logger gemerkt
 -- dirty: noch nicht auf der Karte; est: geschaetzter Aufschlag; seenAt: letzter neuer Punkt
 view = 1                      -- GPS-Seite: 1 letzter Punkt, 2 Aufschlag, 3 Strecke, 4 grosse Zahlen
 qrAt, savedAt = 0, 0
@@ -126,16 +127,17 @@ function stamp()
 end
 
 function storePos()
-  if dirty and save1(POSFILE, string.format("%.6f,%.6f,%s,%.1f,%.1f,%.0f,%.1f",
-    pos.lat, pos.lon, pos.when, pos.v, pos.h, pos.alt, pos.t)) then dirty = false end
+  if dirty and save1(POSFILE, string.format("%.6f,%.6f,%s,%.1f,%.1f,%s,%.1f,%s", pos.lat, pos.lon,
+    pos.when, pos.v, pos.h, pos.alt and string.format("%.0f", pos.alt) or "", pos.t,
+    base and string.format("%.0f", base) or "")) then dirty = false end
   savedAt = now
 end
 
 function filePos()
-  local a, b, w, v, h, alt, t = string.match(load1(POSFILE),
-    "^(%-?[%d.]+),(%-?[%d.]+),([^,]*),?([%d.]*),?([%d.]*),?(%-?[%d.]*),?([%d.]*)")
+  local a, b, w, v, h, alt, t, z = string.match(load1(POSFILE),
+    "^(%-?[%d.]+),(%-?[%d.]+),([^,]*),?([%d.]*),?([%d.]*),?(%-?[%d.]*),?([%d.]*),?(%-?[%d.]*)")
   return a and { lat = tonumber(a), lon = tonumber(b), when = w, v = tonumber(v),
-    h = tonumber(h), alt = tonumber(alt), t = tonumber(t) } or {}
+    h = tonumber(h), alt = z ~= "" and tonumber(alt) or nil, t = tonumber(t), base = tonumber(z) } or {}
 end
 
 function num(name)                        -- letzter Wert, auch nach Funkabriss
@@ -143,12 +145,23 @@ function num(name)                        -- letzter Wert, auch nach Funkabriss
   return type(v) == "number" and v or 0
 end
 
+-- Hoehe ueber dem Start. Je nach Betaflight meint "Alt" die Hoehe ueber dem Meer,
+-- darum nur mit dem beim Armen gemerkten Wert vom selben Tag.
+function height()
+  if base == nil then
+    local f = filePos()
+    base = f.base and string.sub(f.when, 1, 6) == string.sub(stamp(), 1, 6) and f.base or false
+  end
+  local d = base and num("Alt") - base
+  return d and d > -100 and d < 3000 and d or nil
+end
+
 function gps()
   local g = getSourceValue("GPS")          -- bleibt nach Funkabriss erhalten
   local live = getRSSI() ~= 0
   if type(g) == "table" and (g.lat ~= 0 or g.lon ~= 0) then
     if not pos or pos.lat ~= g.lat or pos.lon ~= g.lon then
-      local new = { lat = g.lat, lon = g.lon, v = num("GSpd"), h = num("Hdg"), alt = num("Alt"), t = 3 }
+      local new = { lat = g.lat, lon = g.lon, v = num("GSpd"), h = num("Hdg"), alt = height(), t = 3 }
       -- EdgeTX liest Richtungen ueber 327 Grad falsch als negative Zahl
       if new.h < 0 then new.h = new.h + 655.36 end
       if live then
@@ -190,9 +203,10 @@ function makeQr()
   if view == 4 or not p.lat or p.lat == qrLat and p.lon == qrLon and view == qrView then return end
   if pos.live and qrAt > 0 and now - qrAt < 500 then return end
   qrLat, qrLon, qrView, qrAt = p.lat, p.lon, view, now
-  -- Daten fuer die Kartenseite: Lat/Lon/Richtung/wahrscheinlich m/hoechstens m/Uhrzeit
-  local data = view == 3 and string.format("%.5f/%.5f/%.0f/%d/%d/%s", p.lat, p.lon, p.h,
-    est.mid, est.far, string.gsub(string.match(pos.when, "%d+:%d+") or "", ":", ""))
+  -- Fuer die Karten-App: Lat/Lon/Richtung/km pro h/m ueber Start/Zehntel s ohne GPS/Uhrzeit
+  local data = view == 3 and string.format("%.5f/%.5f/%.0f/%.0f/%s/%.0f/%s", p.lat, p.lon, p.h,
+    math.min(p.v, 999), p.alt and string.format("%.0f", p.alt) or "", math.min((p.t or 3) * 10, 99),
+    string.gsub(string.match(pos.when, "%d+:%d+") or "", ":", ""))
   local f = loadScript("/SCRIPTS/TOOLS/ELRSQ/qr.lua", "b") or loadScript("/SCRIPTS/TOOLS/ELRSQ/qr.lua")
   -- Reicht der Speicher nicht, laeuft der Finder weiter und zeigt grosse Zahlen
   local ok, c, r = pcall(f, qrLat, qrLon, KARTE, data)
@@ -237,6 +251,9 @@ function drawGps()
       lcd.drawText(1, 13, string.format("%.5f,", p.lat), MIDSIZE)
       lcd.drawText(1, 28, string.format("%.5f", p.lon), MIDSIZE)
       lcd.drawText(1, 42, pos.when, SMLSIZE)
+      if pos.v then
+        lcd.drawText(65, 42, string.format("%.0fkm/h ", pos.v) .. (pos.alt and string.format("%.0fm", pos.alt) or "?m"), SMLSIZE)
+      end
       if est then
         lcd.drawText(1, 49, string.format("%s: %dm, max %dm", est.dir, est.mid, est.far), SMLSIZE)
       end

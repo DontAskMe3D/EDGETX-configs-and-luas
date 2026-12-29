@@ -61,6 +61,8 @@ Beispielbilder aus der Simulation, die Koordinaten sind erfunden.
 
 Auf der GPS-Seite schaltet **ENT** weiter: letzter Punkt, vermuteter Aufschlag, Suchstrecke, große Zahlen. Der QR-Code der Ansicht **Strecke** öffnet die [Karten-App](https://dontaskme3d.github.io/) mit Suchstreifen, eigenem Standort und GPX-Speichern ([Quelltext](https://github.com/DontAskMe3D/dontaskme3d.github.io)). Die Adresse steht oben in `ELRS_Finder.lua`.
 
+**Höhe:** Betaflight bis 2025.12 sendet die Höhe über dem Start, 2026.12 die Höhe über dem Meer. Der GPS-Logger merkt sich darum die Höhe beim Armen und zieht sie ab. Fehlt dieser Wert, zeigt der Finder `?m` und rechnet mit 20 m.
+
 Der Aufschlagpunkt ist eine grobe Schätzung aus Tempo, Flugrichtung und Höhe des letzten GPS-Punkts. Das Suchgebiet liegt danach als `/LOGS/suche.gpx` auf der SD-Karte.
 
 ## Nicht enthalten

@@ -13,6 +13,8 @@
 -- Erweitert: merkt sich die letzte Position in /LOGS/letzte_position.txt fuer den
 -- Drohnenfinder (bei Funkabriss, beim Disarmen und alle 30 s), dazu Tempo (km/h),
 -- Flugrichtung, Hoehe und wie viele Sekunden seit dem letzten neuen Punkt vergingen.
+-- Betaflight bis 2025.12 sendet die Hoehe ueber dem Start, 2026.12 die ueber dem Meer.
+-- Darum wird die Hoehe beim Armen gemerkt (letzter Wert der Zeile) und abgezogen.
 
 local mid = LCD_W / 2  -- Center alignment for LCD display
 local gpsLatLonId
@@ -29,8 +31,9 @@ local gpsSATS = 0
 local gpsHdg = 0
 local gpx_path = ""
 local lastLat, lastLon, lastWhen
-local dirty, savedAt, wasArmed, wasLive = false, 0, false, false
-local speed, course, height, gap, seenAt = 0, 0, 0, 3, nil
+local dirty, savedAt, wasArmed, wasLive = false, 0, nil, false
+local speed, course, height, gap, seenAt = 0, 0, nil, 3, nil
+local base, baseUntil
 
 local function num(name)
 	local v = getValue(name)
@@ -39,11 +42,15 @@ end
 
 local function keep_position(gps)
 	local live = getRSSI() ~= 0
-	if live and type(gps) == "table" and (gps.lat ~= 0 or gps.lon ~= 0)
-	and (gps.lat ~= lastLat or gps.lon ~= lastLon) then
+	local fix = live and type(gps) == "table" and (gps.lat ~= 0 or gps.lon ~= 0)
+	if armed and wasArmed == false then base, baseUntil = nil, getTime() + 300 end
+	if armed and fix and baseUntil and getTime() <= baseUntil then
+		base, baseUntil = num("Alt"), nil
+	end
+	if fix and (gps.lat ~= lastLat or gps.lon ~= lastLon) then
 		local t = getDateTime()
 		lastLat, lastLon, dirty = gps.lat, gps.lon, true
-		speed, course, height = num("GSpd"), num("Hdg"), num("Alt")
+		speed, course, height = num("GSpd"), num("Hdg"), base and num("Alt") - base
 		-- EdgeTX liest Richtungen ueber 327 Grad falsch als negative Zahl
 		if course < 0 then course = course + 655.36 end
 		gap = seenAt and math.min(10, (getTime() - seenAt) / 100) or 3
@@ -58,8 +65,9 @@ local function keep_position(gps)
 	if dirty and (not live or wasArmed and not armed or getTime() - savedAt > 3000) then
 		local f = io.open("/LOGS/letzte_position.txt", "w")
 		if f then
-			io.write(f, string.format("%.6f,%.6f,%s,%.1f,%.1f,%.0f,%.1f",
-				lastLat, lastLon, lastWhen, speed, course, height, gap))
+			io.write(f, string.format("%.6f,%.6f,%s,%.1f,%.1f,%s,%.1f,%s",
+				lastLat, lastLon, lastWhen, speed, course, height and string.format("%.0f", height) or "", gap,
+				base and string.format("%.0f", base) or ""))
 			io.close(f)
 		end
 		dirty, savedAt = false, getTime()
@@ -171,8 +179,8 @@ local function bg_func()
 		tonumber(dt.hour), tonumber(dt.min), tonumber(dt.sec))
 					
 		io.write(log_file, string.format(
-		"<trkpt lat='%f' lon='%f'><ele>%f</ele><sat>%f</sat><magvar>%f</magvar><time>%s</time></trkpt>\n", 
-		latitude, longitude, altitude, gpsSATS, gpsHdg, timestamp))
+		"<trkpt lat='%f' lon='%f'><ele>%f</ele><sat>%f</sat><magvar>%f</magvar><time>%s</time><extensions><speed>%.1f</speed></extensions></trkpt>\n", 
+		latitude, longitude, altitude, gpsSATS, gpsHdg, timestamp, num("GSpd") / 3.6))
 		
 		waypoints_recorded = waypoints_recorded + 1
 	end	
