@@ -1,0 +1,75 @@
+# Jumper T-Lite V2
+
+Lua-Werkzeuge für kleine Schwarz-Weiß-Funken (128 x 64) mit ExpressLRS. Gebaut für die Jumper T-Lite V2 mit EdgeTX 2.11.9.
+
+> **Stand:** Alles ist an einem simulierten Sendemodul, Empfänger und Flugcontroller geprüft. Auf echter Hardware ist noch nicht alles getestet. Erster Versuch bitte **ohne Propeller**.
+
+Passende Betaflight-Presets: [betaflight-presets](https://github.com/DontAskMe3D/betaflight-presets)
+
+## Was ist drin?
+
+| Werkzeug | Aufgabe |
+| --- | --- |
+| **ELRS Presets** | Race, Freestyle oder Long Range auf Knopfdruck, darunter jede Einstellung einzeln |
+| **Finder Drohne** | Verlorene Drohne suchen: Töne nach Signalstärke, letzte Position, QR-Code fürs Handy |
+| **ELRS-Intern / ELRS-Extern** | Schaltet das Modell auf das interne oder externe Modul um |
+| **ELRS WLAN / ELRS Bluetooth** | Startet WLAN oder den Bluetooth-Joystick im Sendemodul |
+| **gpslog** (Telemetrie) | Schreibt Flüge als GPX und merkt sich die letzte Position für den Finder |
+
+## Installieren
+
+1. Funke per USB anschließen und **USB Storage** wählen.
+2. Den Ordner `SCRIPTS` aus diesem Verzeichnis auf die SD-Karte kopieren.
+3. Auf der Funke **SYS → Tools** öffnen.
+
+Für den Positionsspeicher zusätzlich im Modell unter **Display** eine Seite auf **Script → gpslog** stellen. Solange ein Tool offen ist, pausiert gpslog.
+
+## ELRS Presets
+
+| Preset | Sendeleistung | Videosender |
+| --- | --- | --- |
+| Race | 25 mW | 25 mW |
+| Freestyle | 100 mW | stärkste Stufe |
+| Long Range | 100 mW | stärkste Stufe |
+
+Die Paketrate wählt das Skript passend zu Modul, Band und Empfänger. Die Werte stehen oben in `ELRS_Presets.lua` und lassen sich dort ändern.
+
+Darunter stehen die Einzelwerte. Bei verbundener Drohne kommen dazu:
+
+| Zeile | Wirkung |
+| --- | --- |
+| **Rates** | Rate-Profil in Betaflight wechseln, zum Beispiel `1 RACING` |
+| **Tune** | PID-Profil in Betaflight wechseln |
+| **VTX Band, Kanal, Leist., Pit** | Videosender über Betaflight einstellen |
+
+- Geschrieben wird nur im disarmten Zustand. Danach liest das Skript zurück und speichert.
+- Betaflight nennt nur den Namen des **aktiven** Profils. Beim Blättern kommen die Namen aus der Liste `RATES` in `ELRS_Presets.lua`, und das nur, wenn der aktive Name dazu passt.
+- „Stärkste Stufe“ richtet sich nach dem Namen in der VTX-Tabelle. Die Stufe `0` bei HDZero wird deshalb nie gewählt.
+- Die Presets ändern Rates und Tune **nicht** mit.
+
+Das Skript nutzt MSP über CRSF. Die Befehle sind im Quelltext von Betaflight 4.4.2, 2025.12.1 und 2026.12.1 nachgelesen.
+
+## Finder Drohne
+
+Beispielbilder aus der Simulation, die Koordinaten sind erfunden.
+
+![Signalsuche](bilder/finder_vorschau.png)
+![Position in Zahlen](bilder/finder_zahlen.png)
+![Vermuteter Aufschlagpunkt](bilder/finder_absturz.png)
+
+Der Aufschlagpunkt ist eine grobe Schätzung aus Tempo, Flugrichtung und Höhe des letzten GPS-Punkts. Das Suchgebiet liegt danach als `/LOGS/suche.gpx` auf der SD-Karte.
+
+## Nicht enthalten
+
+Diese Skripte kommen direkt von ihren Autoren:
+
+- [ELRS-Lua](https://github.com/ExpressLRS/Lua)
+- [Betaflight TX Lua Scripts](https://github.com/betaflight/betaflight-tx-lua-scripts)
+- [RadioMaster Lap Timer](https://github.com/RadioMasterRC/EdgeTX-LapTimer)
+
+## Lizenz und Dank
+
+Fremder Code steht unter der Lizenz seiner Autoren. Die Texte liegen in [`lizenzen`](lizenzen):
+
+- Die Signalsuche im Finder baut auf dem **ELRS Finder** von [Sunil Chahal](https://github.com/iamsunilchahal/edgetx-lua-scripts-bw) auf.
+- **gpslog** stammt von [Marcin Śmidowicz](https://github.com/poweredjj/gpslog) und steht unter der GPLv3. Am 29.12.2026 um den Positionsspeicher erweitert, auch diese Fassung steht unter der GPLv3.
