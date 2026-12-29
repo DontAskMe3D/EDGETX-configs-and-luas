@@ -12,7 +12,7 @@ nextPing, tries, asked = 0, 0, 0
 -- orig: Leistung vor der Suche, want: gewuenschte Leistung; je { pwr, dyn }
 -- pos: { lat, lon, live, when, v = km/h, h = Richtung, alt = m, t = s ohne neuen Punkt }
 -- dirty: noch nicht auf der Karte; est: geschaetzter Aufschlag; seenAt: letzter neuer Punkt
-view = 1                      -- GPS-Seite: 1 letzter Punkt, 2 Aufschlag, 3 grosse Zahlen
+view = 1                      -- GPS-Seite: 1 letzter Punkt, 2 Aufschlag, 3 Strecke, 4 grosse Zahlen
 qrAt, savedAt = 0, 0
 
 ---------------------------------------------------------------- Dateien
@@ -187,12 +187,15 @@ end
 
 function makeQr()
   local p = view == 2 and est or pos
-  if view == 3 or not p.lat or p.lat == qrLat and p.lon == qrLon then return end
+  if view == 4 or not p.lat or p.lat == qrLat and p.lon == qrLon and view == qrView then return end
   if pos.live and qrAt > 0 and now - qrAt < 500 then return end
-  qrLat, qrLon, qrAt = p.lat, p.lon, now
+  qrLat, qrLon, qrView, qrAt = p.lat, p.lon, view, now
+  -- Daten fuer die Kartenseite: Lat/Lon/Richtung/wahrscheinlich m/hoechstens m/Uhrzeit
+  local data = view == 3 and string.format("%.5f/%.5f/%.0f/%d/%d/%s", p.lat, p.lon, p.h,
+    est.mid, est.far, string.gsub(string.match(pos.when, "%d+:%d+") or "", ":", ""))
   local f = loadScript("/SCRIPTS/TOOLS/ELRSQ/qr.lua", "b") or loadScript("/SCRIPTS/TOOLS/ELRSQ/qr.lua")
   -- Reicht der Speicher nicht, laeuft der Finder weiter und zeigt grosse Zahlen
-  local ok, c, r = pcall(f, qrLat, qrLon)
+  local ok, c, r = pcall(f, qrLat, qrLon, KARTE, data)
   code, qrRows = ok and c or nil, ok and r or nil
   f = nil
   collectgarbage()
@@ -228,9 +231,9 @@ function drawGps()
     lcd.drawText(1, 31, "bekannt", 0)
   else
     local p = view == 2 and est or pos
-    lcd.drawText(24, 1, p == est and "Absturz?" or pos.live and "live" or "letzte", 0)
+    lcd.drawText(24, 1, view == 3 and "Strecke" or p == est and "Absturz?" or pos.live and "live" or "letzte", 0)
     lcd.resetBacklightTimeout()
-    if view == 3 or not qrRows then              -- gut lesbar fuer die Texterkennung am Handy
+    if view == 4 or not qrRows then              -- gut lesbar fuer die Texterkennung am Handy
       lcd.drawText(1, 13, string.format("%.5f,", p.lat), MIDSIZE)
       lcd.drawText(1, 28, string.format("%.5f", p.lon), MIDSIZE)
       lcd.drawText(1, 42, pos.when, SMLSIZE)
@@ -242,21 +245,24 @@ function drawGps()
     end
     lcd.drawText(1, 12, string.format("%.5f", p.lat), 0)
     lcd.drawText(1, 21, string.format("%.5f", p.lon), 0)
-    lcd.drawText(1, 30, code, SMLSIZE)
-    if p == est then
+    lcd.drawText(1, 30, view == 3 and "Karte online" or code, SMLSIZE)
+    if view > 1 then
       lcd.drawText(1, 37, est.dir, SMLSIZE)
       lcd.drawText(1, 44, string.format("%dm max%d", est.mid, est.far), SMLSIZE)
     else
       lcd.drawText(1, 37, pos.when, SMLSIZE)
       if pos.live then lcd.drawText(1, 44, "Sat " .. tostring(getValue("Sats")), SMLSIZE) end
     end
-    lcd.drawText(1, 50, view == 1 and est and "ENT:Absturz?" or "ENT:Zahlen", SMLSIZE)
-    for r = 0, 24 do                       -- zusammenhaengende Punkte in einem Zug
+    lcd.drawText(1, 50, view == 1 and est and "ENT:Absturz?" or view == 2 and KARTE ~= ""
+      and "ENT:Strecke" or "ENT:Zahlen", SMLSIZE)
+    local x0, y0 = 74, 7
+    if view == 3 then x0, y0 = 69, 3 end
+    for r = 0, #qrRows do                  -- zusammenhaengende Punkte in einem Zug
       local bits, c = qrRows[r], 0
       while bits > 0 do
         local n = 0
         while bits & 1 == 1 do bits, n = bits >> 1, n + 1 end
-        if n > 0 then lcd.drawFilledRectangle(74 + 2 * c, 7 + 2 * r, 2 * n, 2, 0) end
+        if n > 0 then lcd.drawFilledRectangle(x0 + 2 * c, y0 + 2 * r, 2 * n, 2, 0) end
         c = c + n
         while bits > 0 and bits & 1 == 0 do bits, c = bits >> 1, c + 1 end
       end
@@ -328,11 +334,11 @@ function run(event)
     elseif event == EVT_VIRTUAL_DEC then powerStep(-1)
     elseif event == EVT_VIRTUAL_ENTER then sound = not sound end
   elseif event == EVT_VIRTUAL_ENTER then
-    view = view % 3 + 1
-    if view == 2 and not est then view = 3 end
+    view = view % 4 + 1
+    if view == 2 and not est or view == 3 and KARTE == "" then view = 4 end
   end
   seek()
-  if view == 2 and not est then view = 1 end
+  if (view == 2 or view == 3) and not est then view = 1 end
   if page == 1 then drawSignal() else estimate() makeQr() drawGps() end
   return 0
 end

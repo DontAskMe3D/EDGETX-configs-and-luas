@@ -57,6 +57,10 @@ Beispielbilder aus der Simulation, die Koordinaten sind erfunden.
 ![Position in Zahlen](bilder/finder_zahlen.png)
 ![Vermuteter Aufschlagpunkt](bilder/finder_absturz.png)
 
+![Suchstrecke für die Karten-App](bilder/finder_strecke.png)
+
+Auf der GPS-Seite schaltet **ENT** weiter: letzter Punkt, vermuteter Aufschlag, Suchstrecke, große Zahlen. Der QR-Code der Ansicht **Strecke** öffnet die [Karten-App](https://dontaskme3d.github.io/) mit Suchstreifen, eigenem Standort und GPX-Speichern ([Quelltext](https://github.com/DontAskMe3D/dontaskme3d.github.io)). Die Adresse steht oben in `ELRS_Finder.lua`.
+
 Der Aufschlagpunkt ist eine grobe Schätzung aus Tempo, Flugrichtung und Höhe des letzten GPS-Punkts. Das Suchgebiet liegt danach als `/LOGS/suche.gpx` auf der SD-Karte.
 
 ## Nicht enthalten
