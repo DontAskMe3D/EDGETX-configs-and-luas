@@ -118,7 +118,7 @@ local function draw()
     a = msg
   end
   lcd.drawText(1, 24, a, 0)
-  lcd.drawText(1, 36, b, 0)
+  lcd.drawText(1, 36, b, #b > 21 and SMLSIZE or 0)
   lcd.drawText(1, 55, c, SMLSIZE)
 end
 

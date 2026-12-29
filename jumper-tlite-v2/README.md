@@ -15,6 +15,8 @@ Passende Betaflight-Presets: [betaflight-presets](https://github.com/DontAskMe3D
 | **Spickzettel** | Drohnenregeln, Sendeleistungen und Videokanäle ohne Internet: Deutschland und elf weitere Länder |
 | **ELRS-Intern / ELRS-Extern** | Schaltet das Modell auf das interne oder externe Modul um |
 | **ELRS WLAN / ELRS Bluetooth** | Startet WLAN oder den Bluetooth-Joystick im Sendemodul |
+| **ELRS Alles legal** | Funke 50 mW (868 MHz: 25 mW), Videosender 25 mW, erlaubter Kanal |
+| **tasten** (Telemetrie) | Startet die Tools direkt per Trimmtaster |
 | **gpslog** (Telemetrie) | Schreibt Flüge als GPX und merkt sich die letzte Position für den Finder |
 
 ## Installieren
@@ -49,6 +51,26 @@ Darunter stehen die Einzelwerte. Bei verbundener Drohne kommen dazu:
 - Die Presets ändern Rates und Tune **nicht** mit.
 
 Das Skript nutzt MSP über CRSF. Die Befehle sind im Quelltext von Betaflight 4.4.2, 2025.12.1 und 2026.12.1 nachgelesen.
+
+## Trimmtasten
+
+Drohnen brauchen keine Trimmung, die vier Wippen sind also frei. Kurz halten startet:
+
+| Taste | Tool |
+| --- | --- |
+| Links hoch / runter | Bluetooth / WLAN |
+| Rechts hoch / runter | ELRS intern / extern |
+| Rechts nach rechts | Alles legal |
+| Links nach links | Finder |
+
+Bluetooth, WLAN und Modulwechsel sind gesperrt, solange ein Empfänger verbunden ist.
+
+Einrichten im Modell (Mode 2):
+
+1. **Flugphase FM0:** alle vier Trimmungen auf `--`.
+2. **Display:** Seite 3 auf **Script → tasten**.
+3. **Logikschalter L2 bis L7:** `AND`, beide Eingänge derselbe Trimmtaster (Thr hoch, Thr runter, Ele hoch, Ele runter, Ail rechts, Rud links), Dauer 1,5 s, Verzögerung 0,7 s. **L8:** `Sticky` ohne Eingänge, Dauer 0,5 s.
+4. **Spezialfunktionen:** L2 bis L7 auf **Set Screen 3**, L8 auf **Set Screen 0**.
 
 ## Spickzettel
 
