@@ -18,6 +18,9 @@
   Drohne
 - Startplatz erlaubt?
 #Funk
+- "Alles legal" starten,
+  einmal je Drohne und
+  Land
 - Video 25 mW, Kanal im
   Band (siehe
   Videokanaele)

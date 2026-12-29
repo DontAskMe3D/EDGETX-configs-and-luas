@@ -1,0 +1,16 @@
+#Funkwerte je Land fuer "Alles legal". Stand 29.12.2026
+#Kennung;Name;2,4 GHz mW EIRP;868 MHz mW ERP;5,8 GHz mW EIRP;von MHz;bis MHz
+#Quellen: EU 2025/105 (Nr. 57c, 61), CEPT ERC/REC 70-03 (14.2.2025), BAKOM Anhang 1 VVNF
+de;Deutschland;100;25;25;5725;5875
+be;Belgien;100;25;25;5725;5875
+dk;Daenemark;100;25;25;5725;5875
+fr;Frankreich;100;25;25;5725;5875
+it;Italien;100;25;25;5725;5875
+nl;Niederlande;100;25;25;5725;5875
+at;Oesterreich;100;25;25;5725;5875
+pl;Polen;100;25;25;5725;5875
+se;Schweden;100;25;25;5725;5875
+ch;Schweiz;100;25;25;5725;5875
+es;Spanien;100;25;25;5725;5875
+cz;Tschechien;100;25;25;5725;5875
+eu;Anderes EU-Land;100;25;25;5725;5875

@@ -7,9 +7,51 @@ KEYS = {
   ["Dynamic"] = "dyn", ["Band/Enable"] = "vb", ["Band"] = "vb",
 }
 nextPing = 0
--- state: nil = laedt, "run", "done"; je Zeile { Text, Ergebnis }
+-- state: nil = Land waehlen, "run", "done"; L: je Zeile { Text, Ergebnis }
+-- G: Grenzwerte des Landes; goal: was die Drohne behalten soll { pow, freq }
 L = {}
 warn = ""
+LANDFILE = "/SCRIPTS/TOOLS/ELRSQ/land.txt"
+
+---------------------------------------------------------------- Land
+function readFile(path)
+  local f = io.open(path, "r")
+  if not f then return "" end
+  local s = ""
+  while true do
+    local part = io.read(f, 256)
+    if not part or part == "" then break end
+    s = s .. part
+  end
+  io.close(f)
+  return s
+end
+
+function setLand(n)
+  local i = 0
+  for id, name, g24, r868, vtx, lo, hi in string.gmatch(LISTE, "(%l%l);([^;\r\n]+);(%d+);(%d+);(%d+);(%d+);(%d+)") do
+    i = i + 1
+    if i == n or id == n then
+      land = i
+      G = { id = id, name = name, eirp = tonumber(g24), g24 = tonumber(g24) / ANTENNE, r868 = tonumber(r868),
+        vtx = tonumber(vtx), lo = tonumber(lo), hi = tonumber(hi) }
+    end
+  end
+  lands = i
+end
+
+LISTE = readFile("/SCRIPTS/TOOLS/REGELN/werte.txt")
+setLand(string.sub(readFile(LANDFILE), 1, 2))
+if not G then setLand(1) end
+
+function saveLand()
+  if readFile(LANDFILE) == G.id then return end
+  local f = io.open(LANDFILE, "w")
+  if f then
+    io.write(f, G.id)
+    io.close(f)
+  end
+end
 
 function line(i, text, res) L[i] = { text, res } end
 
@@ -26,7 +68,7 @@ function radioTarget()
   local best, bestMw
   for i = 0, F.pwr.max do
     local lo, hi = levels(i)
-    if lo and (rf == 1 or lo <= GRENZEN.r900) and (rf == 0 or hi <= GRENZEN.g24) then
+    if lo and (rf == 1 or lo <= G.r868) and (rf == 0 or hi <= G.g24) then
       local mw = rf == 1 and hi or lo
       if not bestMw or mw > bestMw then best, bestMw = i, mw end
     end
@@ -62,12 +104,12 @@ function vtxLevel()
   for k = 1, V.levels do
     local n, w = string.match(V.pl[k], "^(%d+)(W?)")
     local mw = n and tonumber(n) * (w == "W" and 1000 or 1)
-    if mw and mw > 0 and mw <= GRENZEN.vtx and mw > (bestMw or 0) then best, bestMw = k, mw end
+    if mw and mw > 0 and mw <= G.vtx and mw > (bestMw or 0) then best, bestMw = k, mw end
   end
   return best, bestMw
 end
 
-function legalFreq(f) return f >= GRENZEN.von and f <= GRENZEN.bis end
+function legalFreq(f) return f >= G.lo + RAND and f <= G.hi - RAND end
 
 -- naechster erlaubter Kanal: erst im eigenen Band, dann in den anderen
 function findChannel(cb)
@@ -98,14 +140,19 @@ function drone(done)
   end
   if not connected then return fail("nicht an") end
   local function apply(want, mw, name)
+    want.save = true                 -- soll auch nach dem Akkuwechsel noch gelten
     vtxSet(want, function(err)
       if err then return fail(err, "NEIN") end
+      goal = { pow = V.pow, freq = V.freq }
+      warn = "Test: Akku ab und an"
       line(2, "Drohne: " .. mw .. "mW", "ok")
       if name then
         line(3, "Kanal: " .. name, "NEU")
         warn = "Brille auf " .. name .. "!"
       else
-        line(3, "Kanal: " .. V.freq .. "MHz", "ok")
+        local ok = legalFreq(V.freq)
+        line(3, "Kanal: " .. V.freq .. "MHz", ok and "ok" or "NEIN")
+        if not ok then warn = "Kanal von Hand aendern" end
       end
       done()
     end)
@@ -117,12 +164,11 @@ function drone(done)
       end))
     end
     local pow, mw = vtxLevel()
-    if not pow then return fail("keine 25mW", "NEIN") end
+    if not pow then return fail("keine " .. G.vtx .. "mW", "NEIN") end
     if legalFreq(V.freq) then return apply({ pow = pow }, mw) end
     findChannel(function(b, c)
       if b == false then return fail("stumm") end
       if not b then
-        line(3, "Kanal: " .. V.freq .. "MHz", "NEIN")
         return apply({ pow = pow }, mw)
       end
       apply({ pow = pow, band = b, ch = c }, mw, V.bl[b] .. c .. " " .. V.fq[b][c])
@@ -137,16 +183,38 @@ end
 
 ---------------------------------------------------------------- Ablauf
 function begin()
-  L, V, warn, state = {}, nil, "", "run"
+  L, V, warn, state, goal, gone = {}, nil, "", "run", nil, nil
   radio(function() drone(function() state = "done" end) end)
+end
+
+-- Drohne war weg und ist wieder da: nur nachsehen, nichts aendern
+function recheck()
+  state, warn = "run", "Pruefe Neustart..."
+  first(vtxRead(function(ok)
+    state = "done"
+    if not ok then warn = "Neustart: FC stumm"
+    elseif V.pow == goal.pow and V.freq == goal.freq then warn = "Neustart: bleibt so"
+    else warn = "Neustart: VERSTELLT!" end
+  end))
 end
 
 function draw()
   lcd.clear()
-  lcd.drawText(1, 1, "Alles legal (EU)", INVERS)
-  if not state then
-    lcd.drawText(1, 24, armed and "Erst disarmen!" or loaded and "Warte auf Modul" or note, 0)
+  lcd.drawText(1, 1, "Alles legal", INVERS)
+  if not G then
+    lcd.drawText(1, 24, "REGELN/werte.txt fehlt", SMLSIZE)
+    return
   end
+  if not state then
+    lcd.drawText(1, 13, "Land: " .. G.name, 0)
+    lcd.drawText(1, 24, string.format("2,4GHz %dmW 868MHz %dmW", G.eirp, G.r868), SMLSIZE)
+    lcd.drawText(1, 32, string.format("Video %dmW %d-%d", G.vtx, G.lo, G.hi), SMLSIZE)
+    lcd.drawText(1, 44, armed and "Erst disarmen!" or loaded and flags and (connected and "Drohne verbunden" or "Drohne nicht an")
+      or loaded and "Warte auf Modul" or note, 0)
+    lcd.drawText(1, 57, "+-:Land ENT:Los RTN:Ende", SMLSIZE)
+    return
+  end
+  lcd.drawText(71, 1, string.sub(G.name, 1, 11), SMLSIZE)
   for i = 1, 3 do
     if L[i] then
       lcd.drawText(1, 2 + 11 * i, L[i][1], 0)
@@ -154,7 +222,7 @@ function draw()
     end
   end
   if state == "run" then
-    lcd.drawText(1, 46, "Stelle ein...", 0)
+    lcd.drawText(1, 46, warn ~= "" and warn or "Stelle ein...", 0)
   elseif state then
     lcd.drawText(1, 46, warn, 0)
   end
@@ -166,7 +234,23 @@ function run(event)
   now = getTime()
   receive()
   -- mitten im Einstellen nicht aussteigen
-  if event == EVT_VIRTUAL_EXIT and state ~= "run" then return 2 end
+  if event == EVT_VIRTUAL_EXIT and state ~= "run" or not G and event == EVT_VIRTUAL_ENTER then return 2 end
+  if event == EVT_VIRTUAL_ENTER and state ~= "run" and not armed then go = true end
+  if armed then go = nil end
+  if G and not state and not go then
+    local fwd = event == EVT_VIRTUAL_INC or event == EVT_VIRTUAL_NEXT
+    if fwd or event == EVT_VIRTUAL_DEC or event == EVT_VIRTUAL_PREV then
+      setLand((land - 1 + (fwd and 1 or -1)) % lands + 1)
+      saveLand()
+    end
+  end
+  if goal and state == "done" then
+    if lostAt and now - lostAt > 300 then gone = true end
+    if gone and linkSeen >= 3 and loaded then
+      gone = nil
+      recheck()
+    end
+  end
   if not devName then
     if now >= nextPing and push(0x28, { 0x00, ME }) then nextPing = now + 100 end
   elseif now >= nextStatus and push(0x2D, { TX, ME, 0, 0 }) then
@@ -179,7 +263,8 @@ function run(event)
     -- Modul weg: abort() hat die Warteschlange geleert
     if not Q[1] and state == "run" then state, warn = "done", note end
     if not Q[1] and not loaded then devName, nextPing = nil, now + 200 end
-  elseif loaded and flags and not armed and (not state or state == "done" and event == EVT_VIRTUAL_ENTER) then
+  elseif G and loaded and flags and go and state ~= "run" then
+    go = nil
     begin()
   end
   draw()

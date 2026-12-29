@@ -192,7 +192,7 @@ end
 function estimate()                       -- einmal je letztem Punkt, false = nicht moeglich
   if est ~= nil or not pos.lat or pos.live then return end
   local f = loadScript("/SCRIPTS/TOOLS/ELRSQ/absturz.lua", "b") or loadScript("/SCRIPTS/TOOLS/ELRSQ/absturz.lua")
-  local ok, e = pcall(f, pos)
+  local ok, e = pcall(f, pos, GPXFILE)
   est = ok and e or false
   f = nil
   collectgarbage()
@@ -217,7 +217,7 @@ end
 
 ---------------------------------------------------------------- Anzeige
 function drawSignal()
-  lcd.drawText(1, 1, "Drohnenfinder", INVERS)
+  lcd.drawText(1, 1, TEST and "Probelauf" or "Drohnenfinder", INVERS)
   lcd.drawText(94, 1, sound and "Ton an" or "Ton aus", SMLSIZE)
   local hint
   if avg then
@@ -239,7 +239,7 @@ function drawSignal()
 end
 
 function drawGps()
-  lcd.drawText(1, 1, "GPS", INVERS)
+  lcd.drawText(1, 1, TEST and "TST" or "GPS", INVERS)
   if not pos.lat then
     lcd.drawText(1, 20, "Keine Position", 0)
     lcd.drawText(1, 31, "bekannt", 0)

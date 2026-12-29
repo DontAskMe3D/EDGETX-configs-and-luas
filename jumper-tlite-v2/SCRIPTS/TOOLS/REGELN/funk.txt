@@ -32,11 +32,11 @@ Nur mit Amateurfunk-
 Zulassung und nach deren
 Regeln
 #Gilt wo?
-Tabelle: Deutschland.
-Die Grundwerte 5,8 und
-2,4 GHz sind EU-weit
-gleich (EU 2025/105).
-Schweiz: BAKOM fragen
+2,4 und 5,8 GHz: gleich
+in EU, Schweiz, Island,
+Norwegen, UK
+(CEPT 70-03, Feb. 2025)
+868 MHz: Deutschland
 #Quelle
 Bundesnetzagentur Vfg
 91/2025, 136/2022

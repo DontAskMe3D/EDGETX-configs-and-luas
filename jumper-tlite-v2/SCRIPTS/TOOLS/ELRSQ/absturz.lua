@@ -2,7 +2,7 @@
 -- GPS-Punkts, wo die Drohne aufgeschlagen ist. Aufruf: f(pos) -> { lat, lon, mid, far, dir }
 -- mid/far = wahrscheinliche/groesste Entfernung in m. nil = kein Tempo, also keine Schaetzung.
 -- Dieselbe Rechnung steht in der Karten-App (app.js, estimate). Hoehe unbekannt: 20 m.
-local p = ...
+local p, file = ...
 if not (p.v and p.h and p.v >= 8) then return end
 local v, h, t = p.v / 3.6, math.max(p.alt or 20, 0) + 2, p.t or 3
 
@@ -29,7 +29,7 @@ local e = { mid = math.floor(mid + 0.5), far = math.floor(far + 0.5),
 e.lat, e.lon = point(mid)
 
 -- Suchpfad fuer Karten-Apps
-local f = io.open("/LOGS/suche.gpx", "w")
+local f = io.open(file or "/LOGS/suche.gpx", "w")
 if f then
   local lat2, lon2 = point(far)
   local function pt(tag, la, lo, name, desc)

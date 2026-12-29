@@ -211,7 +211,7 @@ function readBand(i, cb)      -- MSP_VTXTABLE_BAND
 end
 
 -- Aendert nur die genannten Werte, liest zur Kontrolle zurueck und speichert.
--- done(nil) = bestaetigt, sonst done(Fehlertext)
+-- done(nil) = bestaetigt, sonst done(Fehlertext). save: auch ohne Aenderung speichern
 function vtxSet(want, done)
   local tries, wrote = 0, false
   local function round()
@@ -220,7 +220,7 @@ function vtxSet(want, done)
       local b, c = want.band or V.band, want.ch or V.ch
       local p, pit = want.pow or V.pow, want.pit or V.pit
       if b == V.band and c == V.ch and p == V.pow and pit == V.pit then
-        if not wrote or want.pit then return done() end
+        if not want.save and not wrote or want.pit then return done() end
         return first(ask(0x7C, 250, {}, function(r) -- MSP_EEPROM_WRITE
           done(not (r and #r == 0) and "ungespeichert" or nil)
         end))

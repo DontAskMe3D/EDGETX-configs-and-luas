@@ -1,15 +1,16 @@
 -- TNS| ELRS Alles legal|TNE
--- Stellt Funke und Drohne auf die Grenzwerte fuer Deutschland/EU (Stand 12/2026).
+-- Stellt Funke und Drohne auf die erlaubten Funkwerte des gewaehlten Landes und
+-- speichert sie in der Drohne. Vor dem ersten Start benutzen, nicht erst danach.
 
 ---------------------------------------------------------------- Zum Anpassen
--- Leistung der Funke in mW. 2.4 GHz: erlaubt sind 100 mW MIT Antennengewinn, mit
--- der ueblichen 2-dBi-Antenne also rund 60 mW. 868 MHz: 25 mW.
--- Videosender: Leistung in mW, Kanalmitte in MHz (14 MHz Platz bis zum Bandrand)
-local GRENZEN = { g24 = 50, r900 = 25, vtx = 25, von = 5739, bis = 5861 }
+-- Grenzwerte je Land: REGELN/werte.txt
+-- ANTENNE: Gewinn der Funkenantenne als Faktor (2 dBi = 1.58). 2.4 GHz zaehlt MIT Antenne.
+-- RAND: Abstand der Kanalmitte vom Bandrand in MHz
+local ANTENNE, RAND = 1.58, 14
 -----------------------------------------------------------------------------
 
 local PARTS = { "/SCRIPTS/TOOLS/ELRSQ/pkern.lua", "/SCRIPTS/TOOLS/ELRSQ/legal.lua" }
-local env = setmetatable({ GRENZEN = GRENZEN }, { __index = _ENV })
+local env = setmetatable({ ANTENNE = ANTENNE, RAND = RAND }, { __index = _ENV })
 for _, p in ipairs(PARTS) do
   loadScript(p)
   collectgarbage()

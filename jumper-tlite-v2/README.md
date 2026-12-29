@@ -12,10 +12,11 @@ Passende Betaflight-Presets: [betaflight-presets](https://github.com/DontAskMe3D
 | --- | --- |
 | **ELRS Presets** | Race, Freestyle oder Long Range auf Knopfdruck, darunter jede Einstellung einzeln |
 | **Finder Drohne** | Verlorene Drohne suchen: Töne nach Signalstärke, letzte Position, QR-Code fürs Handy |
+| **Finder Probelauf** | Derselbe Finder mit erfundenem Absturz zum Ausprobieren, sendet nichts und lässt echte Daten in Ruhe |
 | **Spickzettel** | Drohnenregeln, Sendeleistungen und Videokanäle ohne Internet: Deutschland und elf weitere Länder |
 | **ELRS-Intern / ELRS-Extern** | Schaltet das Modell auf das interne oder externe Modul um |
 | **ELRS WLAN / ELRS Bluetooth** | Startet WLAN oder den Bluetooth-Joystick im Sendemodul |
-| **ELRS Alles legal** | Funke 50 mW (868 MHz: 25 mW), Videosender 25 mW, erlaubter Kanal |
+| **ELRS Alles legal** | Land wählen, dann Funke 50 mW (868 MHz: 25 mW), Videosender 25 mW, erlaubter Kanal. Bleibt in der Drohne gespeichert |
 | **tasten** (Telemetrie) | Startet die Tools direkt per Trimmtaster |
 | **gpslog** (Telemetrie) | Schreibt Flüge als GPX und merkt sich die letzte Position für den Finder |
 
@@ -81,6 +82,14 @@ Einrichten im Modell (Mode 2):
 - **Stick-Befehle** startet das Tool `sticks.lua` ([Stick Commands](https://github.com/DHaacke/Mambo-Tango)), das hier nicht beiliegt.
 - Stand 29.12.2026, ohne Gewähr. Für Belgien und Polen waren die Behördenseiten nicht lesbar, diese Angaben sind mit `*` markiert.
 - Die Presets **Freestyle** und **Long Range** stellen den Videosender auf die stärkste Stufe. In der EU sind ohne Amateurfunk-Zulassung nur 25 mW EIRP erlaubt.
+
+## Alles legal
+
+1. Mit **+/-** das Land wählen. Die Funke merkt es sich.
+2. **ENT** stellt Funke und Videosender ein und speichert in der Drohne.
+3. Akku einmal ab und an: Das Tool liest nach und zeigt **Neustart: bleibt so**.
+
+Die Grenzwerte stehen in `REGELN/werte.txt`. Sie gelten als Strahlungsleistung, also samt Antennengewinn. Darum stellt das Tool die Funke auf 50 mW: 100 mW ergeben mit einer 2-dBi-Antenne etwa 160 mW. Nicht prüfen kann das Tool, ob auf dem Sendemodul die EU-Firmware mit LBT läuft. Rechtlich verbindlich sind nur die Vorschriften des Landes.
 
 ## Finder Drohne
 
