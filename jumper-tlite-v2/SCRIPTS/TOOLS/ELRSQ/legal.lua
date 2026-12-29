@@ -176,7 +176,10 @@ function drone(done)
   end
   first(vtxRead(function(ok)
     if not ok then return fail("stumm") end
-    if V.levels == 0 then return fail("digital?") end
+    if V.levels == 0 then
+      warn = "DJI: FCC-Modus aus!"       -- DJI regelt selbst, in Europa hoechstens 25 mW
+      return fail("digital?")
+    end
     look(1)
   end))
 end

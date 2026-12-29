@@ -89,6 +89,8 @@ Einrichten im Modell (Mode 2):
 2. **ENT** stellt Funke und Videosender ein und speichert in der Drohne.
 3. Akku einmal ab und an: Das Tool liest nach und zeigt **Neustart: bleibt so**.
 
+**DJI:** DJI-Sender nehmen von der Funke keine Werte an. Das Tool stellt dann nur die Funke ein und zeigt `digital?`. In Europa regelt DJI die Leistung selbst, solange kein FCC-Modus freigeschaltet ist.
+
 Die Grenzwerte stehen in `REGELN/werte.txt`. Sie gelten als Strahlungsleistung, also samt Antennengewinn. Darum stellt das Tool die Funke auf 50 mW: 100 mW ergeben mit einer 2-dBi-Antenne etwa 160 mW. Nicht prüfen kann das Tool, ob auf dem Sendemodul die EU-Firmware mit LBT läuft. Rechtlich verbindlich sind nur die Vorschriften des Landes.
 
 ## Finder Drohne

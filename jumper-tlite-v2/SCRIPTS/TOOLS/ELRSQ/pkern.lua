@@ -183,6 +183,9 @@ function vtxRead(cb)          -- MSP_VTX_CONFIG
     V.band, V.ch, V.pow, V.pit = c[2] or 0, c[3] or 0, c[4] or 0, c[5] or 0
     V.freq = u16(c, 6)
     V.bands, V.chans, V.levels = c[13] or 0, c[14] or 0, c[15] or 0
+    -- kein Sender (255) oder einer, der nie nach Werten fragt (5 = MSP, nicht bereit):
+    -- so ist es bei DJI. Eine alte Tabelle in Betaflight gilt dann nicht.
+    if c[1] == 255 or c[1] == 5 and c[8] == 0 then V.levels = 0 end
     cb(true)
   end)
 end
