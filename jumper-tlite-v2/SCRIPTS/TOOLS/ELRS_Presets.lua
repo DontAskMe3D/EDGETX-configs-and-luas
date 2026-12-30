@@ -1,4 +1,4 @@
--- TNS|Flug-Presets|TNE
+-- TNS|Flug-Presets|TNE
 -- Menue: Race / Freestyle / Long Range (Funk und Video), darunter die Untermenues
 --   Betaflight  Rate- und Tune-Profil waehlen, eigene Betaflight-Presets laden
 --   Funkmodul   alle ELRS-Werte von Hand        Video  Kanal und Leistung der Drohne

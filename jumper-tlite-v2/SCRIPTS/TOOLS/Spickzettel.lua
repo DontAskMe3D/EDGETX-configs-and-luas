@@ -1,4 +1,4 @@
--- TNS|Spickzettel|TNE
+-- TNS|Spickzettel|TNE
 -- Nachschlagen ohne Internet: Regeln, Sendeleistung, Flugzonen, Kontakte, Videokanaele.
 -- Aufbau wie Ordner: Land > Thema > Unterpunkt > Text. Die Inhalte liegen in REGELN/*.txt:
 --   =Titel       Punkt der obersten Ebene (== eine Ebene tiefer, === noch eine), hoechstens 20 Zeichen

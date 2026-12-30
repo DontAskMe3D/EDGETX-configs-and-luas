@@ -32,6 +32,21 @@ Für den Positionsspeicher zusätzlich im Modell unter **Display** eine Seite au
 
 EdgeTX sortiert die Liste nach dem Namen. Damit häufige Tools oben stehen, beginnen die Namen hier mit drei unsichtbaren Zeichen: ein Sortierbyte, dann `0x1F 0x12` (zeichnet an Position 18 weiter). Das ist für Schwarz-Weiß-Funken gedacht, Farbfunken zeigen dort womöglich Kästchen. Der Name darf dadurch höchstens 13 Zeichen haben. Tools ohne diese Zeichen landen am Ende der Liste.
 
+| Platz | Tool | Datei |
+| --- | --- | --- |
+| 1 | ExpressLRS* | `elrs.lua` |
+| 2 | ELRS alt (V3)* | `elrsV3.lua` |
+| 3 | Flug-Presets | `ELRS_Presets.lua` |
+| 4 | Betafl. Setup* | `bf.lua` |
+| 5 | Stick-Befehle* | `sticks.lua` |
+| 6 | Spickzettel | `Spickzettel.lua` |
+| 7 bis 9 | Lap Timer*, Field Notes*, Betafl. CMS* | `LapTimer.lua`, `FieldNotes.lua`, `bfCms.lua` |
+| 10 | Finder Test | `ELRS_FinderTest.lua` |
+| 11 | Wizard Loader* | `WizardLoader.lua` |
+| 12 bis 17 | Finder Drohne, Alles legal, Bluetooth, ELRS WLAN, ELRS intern, ELRS extern | `ELRS_Finder.lua`, `ELRS_Legal.lua`, … |
+
+\* Tools anderer Autoren, hier nicht enthalten. Ganz unten stehen die Tools, die auch auf Trimmtasten liegen.
+
 ## Flug-Presets
 
 ![Flug-Presets](bilder/presets.png)
@@ -67,7 +82,20 @@ Die Werte stammen aus [betaflight-presets](https://github.com/DontAskMe3D/betafl
 - Betaflight nennt nur den Namen des **aktiven** Profils. Beim Blättern kommen die Namen aus der Liste `RATES` in `ELRS_Presets.lua`, und das nur, wenn der aktive Name dazu passt.
 - „Stärkste Stufe“ richtet sich nach dem Namen in der VTX-Tabelle. Die Stufe `0` bei HDZero wird deshalb nie gewählt.
 
-Das Skript nutzt MSP über CRSF. Die Befehle sind im Quelltext von Betaflight 4.4.1, 4.5.2, 2025.12.1 und 2026.12.1 nachgelesen und in einer Simulation geprüft.
+Das Skript nutzt MSP über CRSF. Die Befehle sind im Quelltext von Betaflight 4.4.1, 4.5.2, 2025.12.1 und 2026.12.1 nachgelesen und in einer Simulation geprüft. An einer echten Drohne ist das Laden der Betaflight-Presets noch nicht getestet, also vorher ein Backup machen und ohne Propeller anfangen.
+
+- „Ruhig“ setzt Expo ausdrücklich auf 0. Im Preset `rates_ruhig.txt` fehlt dieser Wert, dort bleibt der alte stehen.
+
+### Für eigene Änderungen
+
+| Datei | Inhalt |
+| --- | --- |
+| `ELRS_Presets.lua` | Werte für Race, Freestyle und Long Range |
+| `ELRSQ/pbf.lua` | Betaflight-Presets, Liste `GROUPS`. Wird erst geladen, wenn das Menü offen ist |
+| `ELRSQ/pmenue.lua` | Menü und Bedienung |
+| `ELRSQ/pkern.lua` | Funkprotokoll: ELRS-Parameter und MSP |
+
+EdgeTX hat auf Schwarz-Weiß-Funken keine `table`-Bibliothek. Befehle wie `table.remove` enden dort mit „Syntax error“, auch wenn sie am PC laufen.
 
 ## Trimmtasten
 
