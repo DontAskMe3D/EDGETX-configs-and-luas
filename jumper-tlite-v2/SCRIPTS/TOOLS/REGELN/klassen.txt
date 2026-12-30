@@ -1,0 +1,94 @@
+=Welche habe ich?
+#Selbst gebaut
+Es zaehlt nur das Start~gewicht mit Akku: unter oder ab 250_g.
+#Gekauft
+Auf der Drohne steht ein C-Zeichen: C0 bis C4.
+Kein Zeichen? Siehe "Ohne C-Siegel".
+#Bausatz
+Ein kompletter Bausatz gilt nicht als Eigenbau.
+=Eigenbau unter 250 g
+#Ueber Menschen
+Einzelne: erlaubt, aber vermeiden.
+Menschen~mengen: nie.
+#Abstand
+Kein fester Wert. Nah am Haus nur mit Ruecksicht.
+#Bedingung
+Schafft sie 19_m/s (68_km/h) oder mehr, gilt "Eigenbau ab 250_g". FPV-Drohnen sind oft schneller!
+#Papiere
+Kein Nachweis noetig. Mit Kamera: Betreiber regis~trieren.
+#Kategorie
+Offen, A1
+=Eigenbau ab 250 g
+#Ueber Menschen
+Nein. Im ganzen Flug~bereich darf niemand Unbe~teiligtes sein.
+#Abstand
+150_m zu Wohn-, Gewerbe-, Industrie- und Erholungs~gebieten.
+#Papiere
+- Betreiber regis~triert
+- Nachweis A1/A3
+#Kategorie
+Offen, A3, bis 25_kg
+=C0 unter 250 g
+#Ueber Menschen
+Einzelne: erlaubt, aber vermeiden.
+Menschen~mengen: nie.
+#Abstand
+Kein fester Wert.
+#Papiere
+Kein Nachweis noetig. Mit Kamera: Betreiber regis~trieren.
+#Kategorie
+Offen, A1
+=C1 unter 900 g
+#Ueber Menschen
+Nicht planen. Kommt doch jemand drunter: so kurz wie moeglich.
+Menschen~mengen: nie.
+#Abstand
+Kein fester Wert.
+#Papiere
+- Betreiber regis~triert
+- Nachweis A1/A3
+- Fern~kennung an
+#Kategorie
+Offen, A1
+=C2 unter 4 kg
+#Ueber Menschen
+Nein.
+#Abstand
+30_m zu Unbe~teiligten, im Langsam~modus 5_m.
+Dazu 1:1-Regel: so weit weg, wie du hoch bist.
+#Papiere
+- Betreiber regis~triert
+- Nachweis A1/A3
+- Fern~zeugnis A2
+- Fern~kennung an
+Ohne A2-Zeugnis: fliegen wie A3 (150_m).
+#Kategorie
+Offen, A2
+=C3 und C4 bis 25 kg
+#Ueber Menschen
+Nein. Im ganzen Flug~bereich darf niemand Unbe~teiligtes sein.
+#Abstand
+150_m zu Wohn-, Gewerbe-, Industrie- und Erholungs~gebieten.
+#Papiere
+- Betreiber regis~triert
+- Nachweis A1/A3
+- bei C3: Fern~kennung an
+#Kategorie
+Offen, A3
+=Ohne C-Siegel
+Gekauft, vor 2024 auf den Markt gekommen, kein C-Zeichen.
+#Unter 250_g
+Wie C0: A1.
+#Ab 250_g
+Wie Eigenbau ab 250_g: A3, keine Menschen, 150_m Abstand.
+=Regeln fuer alle
+- hoechstens 120_m ueber Grund
+- Drohne immer in Sicht~weite
+- FPV: Beob~achter direkt neben dir
+- nie ueber Menschen~mengen
+- Flugzeug oder Heli: sofort runter
+- nachts: gruenes Blink~licht
+- nichts abwerfen
+Die Zonen im Land gehen immer vor.
+=Mehr als das?
+Hoeher, naeher oder ohne Sicht geht nur in der Kategorie "speziell": mit Antrag und Risiko~bewertung bei der Behoerde.

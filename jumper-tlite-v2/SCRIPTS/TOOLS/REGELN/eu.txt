@@ -1,56 +1,45 @@
-#Gilt in
-EU, Island, Norwegen,
-Liechtenstein, Schweiz
-#Eigenbau unter 250 g
-A1, wenn unter 19 m/s
-(68 km/h). Sonst A3. Mit
-Kamera: Betreiber
-registrieren.
-#Eigenbau ab 250 g
-A3: keine Unbeteiligten
-im Flugbereich, 150 m zu
-Wohn-, Gewerbe-,
-Industrie- und
-Erholungsgebieten
-#Immer
-- hoechstens 120 m ueber
-  Grund
-- Drohne in Sichtweite
-- FPV: Beobachter neben
-  dir
-- nie ueber
-  Menschenmengen
-- bemannte Flugzeuge
-  haben Vorrang
-#Papiere
-- einmal registrieren,
-  im Wohnsitzland. Gilt
-  in allen Laendern oben
-- A1/A3-Nachweis gilt
-  ueberall
-- Nummer an der Drohne.
-  Die 3 Zeichen nach dem
-  Strich sind geheim
-- Versicherung und Alter
-  regelt jedes Land.
-  Standard: 16 Jahre
-#Fernkennung (Remote ID)
-Pflicht bei Klassen C1,
-C2, C3. Eigenbau: nein.
-Achtung Frankreich ab
-800 g
-#Geplant
-Die EASA schlaegt vor:
-Registrierung und Remote
-ID ab 100 g. Noch kein
-Gesetz (Vorschlag
-9/2026)
-#Anderes Land
-easa.europa.eu,
-"National Aviation
-Authorities"
-#Quelle
-EASA, EU 2019/947
-#Stand 29.12.2026
-Ohne Gewaehr. Vor Ort
-zaehlt das Gesetz.
+=Kurz gesagt
+Fuer alle EU-Laender ohne eigenen Eintrag, dazu Island, Norwegen, Liechten~stein.
+- 120_m hoch
+- in Sicht~weite
+- FPV mit Beob~achter
+- Eigenbau ab 250_g: 150_m weg von Orten
+=Papiere
+==Registrierung
+Deine Regis~trierung aus Deutsch~land gilt. Nummer an die Drohne.
+==Fuehrerschein
+Dein A1/A3-Nachweis aus Deutsch~land gilt.
+==Versicherung
+Regelt jedes Land. Vorher pruefen.
+==Mindestalter
+Standard 16. Manche Laender erlauben weniger.
+=Drohnenklassen@klassen
+=Sendeleistung@funk
+=Flugzonen
+==Wie pruefe ich das?
+Jedes Land hat eine Karte. Liste mit Links bei der EASA, siehe "Karte".
+==Fast ueberall gleich
+Nicht ohne Erlaubnis:
+- Flug~hafen, Kontroll~zone
+- Militaer, Gefaeng~nis
+- Kraft~werk
+- National~park
+- Einsatz~ort
+==Wen fragen?
+#Flughafen
+Tower oder Flug~siche~rung
+#Natur
+Park oder Natur~schutz~amt
+#Sonst
+Luft~fahrt~behoerde
+=Antrag und Kontakt
+==Zentrale Liste
+easa.europa.eu|/en/drones/naa
+Dort: Behoerde, Karte, Anmeldung, Antrag fuer jedes Land.
+==Geplant
+Die EASA will Regis~trierung und Fern~kennung ab 100_g. Noch kein Gesetz.
+=Karte
+easa.europa.eu|/en/drones/naa
+=Quellen und Stand
+EASA, EU 2019/947.
+Stand 30.12.2026. Ohne Gewaehr. Vor Ort zaehlt das Gesetz.

@@ -1,74 +1,217 @@
-#Eigenbau ab 250 g
-Offene Kategorie A3:
-fern von Menschen, 150 m
-Abstand zu Wohn-,
-Gewerbe-, Industrie- und
-Erholungsgebieten,
-hoechstens 120 m hoch.
-#Papiere
-- Registrierung beim
-  LBA, 20 Euro. Unter
-  250 g nur mit Kamera
-  noetig. Nummer
-  sichtbar an jede
-  Drohne
-- Kompetenznachweis
-  A1/A3 ab 250 g: LBA
-  online, 25 Euro, 5
-  Jahre gueltig
-- Haftpflicht fuer
-  Luftfahrzeuge ist
-  Pflicht (LuftVG 43).
-  Nachweis mitfuehren
-- Mindestalter 16,
-  juenger nur mit
-  Aufsicht
-#FPV mit Brille
-Nur mit Beobachter
-direkt neben dir. Er
-schaut immer auf die
-Drohne.
-#Verboten oder nur mit
-#Zustimmung (LuftVO 21h)
-Flughafen: 1 km, dazu
-An- und Abflug 5 km
-lang, 1 km beidseits
-Flugplatz: 1,5 km
-Kontrollzone: Freigabe
-der Flugsicherung
-100 m Abstand:
-Industrie, Gefaengnis,
-Militaer, Kraftwerk,
-Umspannwerk, Behoerden,
-Polizei, Krankenhaus,
-Unfallort, Einsatzort
-Autobahn, Bundesstrasse,
-Bahn, Bundeswasserstr.:
-100 m. Naeher nur, wenn
-Hoehe kleiner als
-Abstand und Abstand
-ueber 10 m
-Wohngrundstueck: nur mit
-Zustimmung
-Naturschutzgebiet,
-Nationalpark: fuer Hobby
-nur mit Zustimmung der
-Behoerde oder nach
-Landesrecht
-Freibad, Badestrand:
-nicht zur Badezeit
-Menschenmengen: nie
-#Verein
-Im Modellflugverband
-(DMFV, MFSD) gelten
-eigene Regeln (LuftVO
-21f)
-#Karte
-dipul.de (Internet!)
-#Quellen
-LuftVO, LuftVG, EASA,
-LBA, ADAC (Alter, 25
-Euro)
-#Stand 29.12.2026
-Ohne Gewaehr. Vor Ort
-zaehlt das Gesetz.
+=Kurz gesagt
+Eigenbau ab 250_g:
+- 150_m weg von Orten, Gewerbe, Freizeit
+- keine Fremden im Flug~bereich
+- hoechstens 120_m
+- FPV mit Beob~achter
+- Karte dipul.de pruefen
+#Im Verein
+Leichter: siehe "Verein, mehr Rechte".
+=Papiere
+==Registrierung
+Beim LBA, 20_Euro. Pflicht ab 250_g oder mit Kamera.
+Die Nummer (e-ID) sichtbar an jede Drohne. Die 3 Zeichen nach dem Strich sind geheim.
+==Fuehrerschein
+#A1/A3
+Ab 250_g Pflicht. LBA online, 25_Euro, gilt 5_Jahre.
+#A2
+Nur fuer C2 nahe an Menschen.
+==Versicherung
+Haft~pflicht fuer Luft~fahr~zeuge ist immer Pflicht, auch unter_250_g.
+Nachweis mitnehmen. Privat~haft~pflicht: nachfragen, ob Drohnen drin sind.
+==Mindestalter
+16_Jahre. Juenger nur mit Aufsicht.
+Im Verband gelten eigene Grenzen.
+=Drohnenklassen@klassen
+=Sendeleistung@funk
+=Flugzonen
+==Wie pruefe ich das?
+1. dipul.de oder Droniq-App oeffnen.
+2. Start~platz antippen: alle Zonen erscheinen.
+3. Hier die Zone suchen: Regel und wen du fragst.
+==Flugplatz
+#Regel
+1,5_km Abstand zum Zaun.
+#Naeher?
+Zustim~mung von Luft~aufsicht, Flug~leitung oder Betreiber.
+#Kontakt
+Telefon steht auf der Webseite des Platzes. Einfach anrufen.
+==Flughafen
+#Regel
+1_km Abstand zum Zaun. Dazu An- und Abflug: 5_km lang, je 1_km breit zu beiden Seiten.
+#Naeher?
+Fuer Hobby praktisch nein, nur Kategorie "speziell".
+#Kontakt
+DFS und Landes~luftfahrt~behoerde
+==Kontrollzone
+===Was ist das?
+Der Luftraum um Flug~haefen mit Tower, oft 10_km und mehr. Du brauchst eine Freigabe.
+Seit 6.8.2026 ist sie an 24 Flug~haefen in 4 Zonen geteilt. In Zone 2 bis 4 gilt sie als erteilt, wenn du die Hoehe einhaeltst.
+Nur fuer Hobby bis 5_kg.
+===Zone 1: fragen
+Flug~hafen plus 1_km und 5_km im Anflug.
+Immer Einzel~freigabe: ais.dfs.de, ca._14_Tage vorher.
+===Zone 2: 25 m hoch
+Kreis bis 4_km.
+Bis 25_m ohne Antrag. Es zaehlt der niedri~gere Wert: ueber Grund oder ueber Flug~hafen.
+===Zone 3: 45 m hoch
+Kreis bis 6_km.
+Bis 45_m ohne Antrag. Es zaehlt der niedri~gere Wert: ueber Grund oder ueber Flug~hafen.
+===Zone 4: 50 m hoch
+Rest der Kontroll~zone.
+Bis 50_m ueber Grund, oder bis 100_m ueber Flug~hafen, wenn das hoeher ist.
+===Kontakt
+drohnen@dfs.de
+Antrag: ais.dfs.de
+Vor dem Flug alle Beding~ungen auf dfs.de lesen. Bei anderen Flug~haefen den Tower fragen.
+==Menschenmengen
+#Regel
+Verboten, mit jeder Drohne.
+Menge heisst: Leute koennen nicht schnell weglaufen.
+#Ausnahme
+Nur Kategorie "speziell" (LBA).
+==Wohngrundstueck
+#Regel
+Verboten ohne Zustim~mung.
+#Ausnahme
+Bis 250_g und ohne Kamera, Mikrofon oder Funk~bild.
+#Wen fragen?
+Eigen~tuemer oder Mieter, am besten schrift~lich.
+==Strasse, Bahn, Fluss
+#Regel
+100_m zu Autobahn, Bundes~strasse, Bahn und Bundes~wasser~strasse.
+#Naeher?
+Ja, wenn du weiter weg bist als hoch und mehr als 10_m weg.
+#Fluss queren
+Mindestens 100_m hoch, kuerzester Weg.
+#Wen fragen?
+Betreiber oder zustaen~dige Stelle: Autobahn GmbH, Deutsche Bahn, Wasser~strassen-Amt.
+==Industrie, Energie
+#Regel
+100_m zu Industrie, Kraft~werk, Umspann~werk, Strom~verteilung.
+#Wen fragen?
+Den Betreiber. Zustim~mung schrift~lich.
+==Militaer, Gefaengnis
+#Regel
+100_m Abstand. Nie filmen.
+#Wen fragen?
+Leitung der Anlage. Fuer Hobby fast nie erlaubt.
+==Behoerden, Polizei
+#Regel
+100_m zu Minis~terien, Polizei, Botschaften.
+#Wen fragen?
+Die Behoerde selbst.
+==Krankenhaus
+#Regel
+100_m Abstand.
+#Wen fragen?
+Den Betreiber. Achtung Rettungs~heli!
+==Unfall und Einsatz
+#Regel
+100_m zu Unfall, Feuer, Polizei und Rettung.
+#Wen fragen?
+Nur der Einsatz~leiter darf es erlauben. Am besten sofort landen.
+==Naturschutz
+Naturschutz~gebiet, National~park, FFH- und Vogel~schutz~gebiet.
+#Regel
+Fuer Hobby verboten ohne Zustim~mung. Manche Laender erlauben mehr.
+#Wen fragen?
+Untere Natur~schutz~behoerde beim Land~kreis oder der Stadt.
+==Freibad und Strand
+#Regel
+Verboten waehrend der Bade~zeit.
+#Danach
+Erlaubt, wenn sonst keine Zone gilt.
+#Wen fragen?
+Betreiber oder Gemeinde.
+==Sperrgebiet (ED-R)
+#Regel
+Verboten, solange aktiv. Auch kurz~fristig bei Gross~ereignis~sen.
+#Wo sehen?
+dipul.de am Flugtag. Dort steht auch, wer zustaen~dig ist.
+=Antrag und Kontakt
+==Wen frage ich?
+#Platz gehoert wem
+Eigen~tuemer fragen.
+#Zone mit Betreiber
+Betreiber fragen, z._B. Flug~platz, Werk, Klinik.
+#Natur
+Untere Natur~schutz~behoerde
+#Kontrollzone
+DFS oder Tower
+#Alles andere
+Landes~luftfahrt~behoerde
+==Landesbehoerde
+Jedes Bundes~land hat eine. Im Internet suchen: "Luftfahrt~behoerde" und dein Land.
+Beispiel RP Stuttgart:
+- Einzel~erlaubnis ca._250_Euro, 2 bis 6_Wochen
+- Allgemein~erlaubnis 200_Euro
+Andere Laender: andere Preise.
+==Was gehoert rein?
+- Name, e-ID
+- Ort mit Karte
+- Tag, Uhrzeit, Hoehe
+- Drohne, Gewicht
+- Versicherung
+- Nachweis A1/A3
+- Zustim~mungen
+==Bundesbehoerde LBA
+Registrierung, Nachweise, Kategorie "speziell".
+lba.de
+==Flugsicherung DFS
+Kontroll~zonen
+drohnen@dfs.de
+ais.dfs.de
+==Fremde Drohne melden
+Polizei 110
+=Verein, mehr Rechte
+==Was bringt das?
+Verbaende wie DMFV und MFSD haben eine eigene Betriebs~erlaubnis. Fuer Mitglieder gilt:
+- unter 2_kg keine 150_m zu Wohn~gebieten
+- FPV bis 30_m Hoehe ohne Beob~achter
+- unter 2_kg kein A1/A3-Nachweis
+- auf Modell~flug~plaetzen oft hoeher als 120_m
+==Was bleibt?
+- alle Flug~zonen
+- Registrierung
+- Versicherung
+- nie ueber Menschen~mengen
+- 120_m ausserhalb von Modell~flug~plaetzen
+- Platz~besitzer fragen
+- Funk: 25_mW Video
+Gilt nur in Deutsch~land und nur fuer Hobby.
+==FPV mit Brille
+#Bis 30_m Hoehe
+Ohne Beob~achter. Nur so weit weg, wie du sie auch ohne Brille steuern koenntest.
+#Ueber 30_m
+Mit Beob~achter. Beim MFSD braucht er den Schulungs~nachweis.
+==Abstand zu Menschen
+#DMFV
+25_m zu Einzelnen oder 25_m hoch. Ab 2_kg: 50_m zu Menschen~mengen.
+#MFSD
+So weit weg, wie du hoch bist, mind._10_m.
+Vor dem Flug die Regeln des Verbands lesen!
+==Ab 2 kg oder 120 m
+Dann brauchst du den Nachweis des Verbands (Kenntnis- oder Schulungs~nachweis, 5_Jahre).
+Ab 2_kg gelten auch wieder 150_m zu Wohn~gebieten.
+==Kosten
+#MFSD im Jahr
+19_Euro ohne, 49_Euro mit Ver~sicherung (4_Mio), 59_Euro (12_Mio).
+3_Monate Probe gratis.
+#DMFV
+Preis auf dmfv.aero. Versicherung ist dabei; ueber 1_kg ausserhalb von Plaetzen: Tarif Komfort oder Premium.
+==Kontakt
+#MFSD
+mfsd.de
+#DMFV
+dmfv.aero
+0228 978500
+info@dmfv.aero
+Man wird direkt online Mitglied. Ein Orts~verein ist nicht noetig.
+=Karte
+dipul.de (Bund)
+App: Droniq
+Beides braucht Internet.
+=Quellen und Stand
+LuftVO 21f, 21h, 21i, LuftVG 43, LBA, DFS, dipul, EASA, DMFV, MFSD, RP Stuttgart, drohnen.de.
+Stand 30.12.2026. Ohne Gewaehr. Vor Ort zaehlt das Gesetz.

@@ -1,23 +1,46 @@
-#Papiere
-Deine Registrierung und
-A1/A3 aus Deutschland
-gelten.
-- Ohne Drohnenkarte
-  (A1/A3) ab 250 g: seit
-  2026 strafbar
-- Pilot ab 15
-- Versicherung: nichts
-  Genaues gefunden,
-  vorher klaeren
-#Regeln
-EU: A3 mit 150 m, 120 m
-hoch, Beobachter bei
-FPV. Karte vor jedem
-Flug pruefen
-#Karte
-Dronarkartan (LFV)
-#Quelle
-transportstyrelsen.se
-#Stand 29.12.2026
-Ohne Gewaehr. Vor Ort
-zaehlt das Gesetz.
+=Kurz gesagt
+Es gelten die EU-Regeln: 150_m weg von Orten, 120_m hoch, FPV mit Beob~achter.
+- Flug~hafen: 5_km weg, danach bis 50_m hoch
+- nachts gruenes Blink~licht
+=Papiere
+==Registrierung
+Deine Regis~trierung aus Deutsch~land gilt. Nummer an die Drohne.
+==Fuehrerschein
+Dein A1/A3-Nachweis aus Deutsch~land gilt.
+Ohne Nachweis ab 250_g: strafbar seit 2026.
+==Versicherung
+Nichts Genaues gefunden. Vorher klaeren.
+==Mindestalter
+15_Jahre
+=Drohnenklassen@klassen
+=Sendeleistung@funk
+=Flugzonen
+==Flughafen
+#Bis 5_km zur Bahn
+Nur mit Erlaubnis des Towers.
+#Weiter weg
+In der Kontroll~zone bis 50_m hoch, bei Militaer bis 10_m.
+==Heli-Landeplatz
+Bis 1_km nur nach Absprache mit dem Betreiber.
+==Sperrgebiet
+Auch viele National~parks.
+#Regel
+Nur mit Erlaubnis.
+#Wen fragen?
+Stelle laut Karte.
+==Naturreservat
+#Wen fragen?
+Laens~styrelsen (Bezirk)
+=Antrag und Kontakt
+==Tower
+Kontroll~zone: Kontakt ueber die Karte.
+==Behoerde
+transport~styrelsen.se
+==Natur
+Laens~styrelsen des Bezirks
+=Karte
+Dronechart (LFV)
+dronechart.lfv.se
+=Quellen und Stand
+transport~styrelsen.se
+Stand 30.12.2026. Ohne Gewaehr. Vor Ort zaehlt das Gesetz.

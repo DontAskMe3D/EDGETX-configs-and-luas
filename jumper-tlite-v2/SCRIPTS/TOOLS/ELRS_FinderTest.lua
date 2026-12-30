@@ -1,4 +1,4 @@
--- TNS| Finder Probelauf|TNE
+-- TNS|Finder Test|TNE
 -- Der echte Finder mit erfundenen Flugdaten: 15 s Flug, dann reisst der Funk ab.
 -- Zum Ausprobieren von QR-Code und App, ohne Drohne. Sendet nichts ans Modul und
 -- laesst die echte letzte Position und suche.gpx in Ruhe.

@@ -1,4 +1,4 @@
--- TNS| ELRS Alles legal|TNE
+-- TNS|Alles legal|TNE
 -- Stellt Funke und Drohne auf die erlaubten Funkwerte des gewaehlten Landes und
 -- speichert sie in der Drohne. Vor dem ersten Start benutzen, nicht erst danach.
 

@@ -1,25 +1,49 @@
-#Papiere
-Deine Registrierung und
-A1/A3 aus Deutschland
-gelten.
-- Versicherung Pflicht,
-  auch unter 250 g mit
-  Kamera
-- Nummer als QR-Code an
-  die Drohne
-- Alter: nichts
-  gefunden, EU-Standard
-  16
-#Regeln
-- Eigenbau erlaubt, aber
-  kein fertiger Bausatz
-- EU: A3 mit 150 m, 120
-  m hoch, Beobachter bei
-  FPV
-#Karte
+=Kurz gesagt
+Es gelten die EU-Regeln: 150_m weg von Orten, 120_m hoch, FPV mit Beob~achter.
+- Karte d-flight: Farbe sagt die Hoehe
+- Versicherung immer
+=Papiere
+==Registrierung
+Deine Regis~trierung aus Deutsch~land gilt. Nummer an die Drohne.
+Nummer als QR-Code an die Drohne.
+==Fuehrerschein
+Dein A1/A3-Nachweis aus Deutsch~land gilt.
+==Versicherung
+Pflicht, auch unter_250_g mit Kamera.
+==Mindestalter
+Nichts gefunden. EU-Standard: 16.
+=Drohnenklassen@klassen
+=Sendeleistung@funk
+=Flugzonen
+==Farben der Karte
+#Rot
+Verboten ab Boden.
+#Orange
+Erlaubt bis 25_m.
+#Andere Farben
+Die Hoehe steht beim Antippen.
+==Flughafen
+#Regel
+Rote Bereiche sind fuer die offene Kategorie tabu.
+#Wen fragen?
+ENAC, Luft~raum per PEC-Mail reser~vieren (ATM-09A).
+==Natur, Parks
+#Regel
+Verboten, wenn auf d-flight gezeigt.
+#Wen fragen?
+Verwaltung des Parks.
+==Militaer, Staat
+Laut d-flight. Betreiber der Zone fragen.
+==Eigenbau
+Erlaubt, aber kein fertiger Bausatz.
+=Antrag und Kontakt
+==Luftfahrtamt ENAC
+mobilita.innovativa|@enac.gov.it
+==Luftraum
+protocollo|@pec.enac.gov.it
+Nur aus einem PEC-Postfach.
+=Karte
 d-flight.it
-#Quelle
-enac.gov.it
-#Stand 29.12.2026
-Ohne Gewaehr. Vor Ort
-zaehlt das Gesetz.
+=Quellen und Stand
+enac.gov.it, d-flight.
+Stand 30.12.2026. Ohne Gewaehr. Vor Ort zaehlt das Gesetz.

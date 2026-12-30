@@ -1,27 +1,52 @@
-#Papiere
-Deine Registrierung und
-A1/A3 aus Deutschland
-gelten.
-- Versicherung ab 250 g
-  Pflicht (seit
-  13.11.2025)
-- Pilot ab 14 *
-#Vor JEDEM Flug
-Check-in in der App
-DroneTower *
-#Regeln
-EU: A3 mit 150 m, 120 m
-hoch, Beobachter bei FPV
-#Karte
-App: DroneTower
+=Kurz gesagt
+Es gelten die EU-Regeln: 150_m weg von Orten, 120_m hoch, FPV mit Beob~achter.
+- JEDEN Flug in DroneTower melden
+- Versicherung ab 250_g
+=Papiere
+==Registrierung
+Deine Regis~trierung aus Deutsch~land gilt. Nummer an die Drohne.
+Zusaetzlich: App DroneTower einrichten.
+==Fuehrerschein
+Dein A1/A3-Nachweis aus Deutsch~land gilt.
+==Versicherung
+Ab 250_g Pflicht (seit 13.11.2025).
+==Mindestalter
+14_Jahre
+=Drohnenklassen@klassen
+=Sendeleistung@funk
+=Flugzonen
+==Vor jedem Flug
+In DroneTower einchecken, nach der Landung aus~checken.
+==Flughafen
+#Bis 1_km
+Verboten.
+#1 bis 6_km
+Bis 30_m Hoehe. Hoeher nur mit A2-Nachweis.
+#Wen fragen?
+Antwort kommt in DroneTower.
+==Farben und Namen
+#DRA-P
+Verboten.
+#DRA-R
+Nur mit Erlaubnis.
+#DRA-I
+Nur Hinweis.
+#DRA-T
+Technik-Vorgaben.
+==Natur
+National~park: nur mit Erlaubnis der Park~leitung.
+==Militaer, Anlagen
+Meist DRA-P oder DRA-R. Verwalter steht in DroneTower.
+=Antrag und Kontakt
+==Zone freigeben
+Zone in DroneTower antippen: dort steht der Verwalter mit Kontakt.
+==Flugsicherung PAZP
+dronemap.pansa.pl
+==Luftfahrtamt ULC
 drony.gov.pl
-#* Achtung
-Nur aus Ratgebern, die
-Behoerdenseite war nicht
-lesbar. Vor der Reise
-pruefen
-#Quelle
-drony.gov.pl, Ratgeber
-#Stand 29.12.2026
-Ohne Gewaehr. Vor Ort
-zaehlt das Gesetz.
+=Karte
+App: DroneTower
+dronemap.pansa.pl
+=Quellen und Stand
+ULC, PAZP, drohnen.de.
+Stand 30.12.2026. Ohne Gewaehr. Vor Ort zaehlt das Gesetz.

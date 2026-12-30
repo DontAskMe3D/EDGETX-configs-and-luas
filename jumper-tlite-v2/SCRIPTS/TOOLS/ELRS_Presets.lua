@@ -1,4 +1,4 @@
--- TNS| ELRS  Presets|TNE
+-- TNS|ELRS Presets|TNE
 -- Presets oben, alle Einstellungen offen darunter. Ein Preset setzt nur Werte,
 -- danach laesst sich jede Zeile von Hand aendern.
 -- Rate, Leistung, Antenne: im ELRS-Modul. VTX: direkt in Betaflight (MSP).

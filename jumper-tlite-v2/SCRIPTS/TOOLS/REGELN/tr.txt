@@ -1,0 +1,96 @@
+=Kurz gesagt
+Fuer Gaeste kaum machbar:
+- jede Drohne im System IHATTYS anmelden
+- Import nur mit Schreiben vom Luft~fahrt~amt
+- EU-Papiere werden erst geprueft
+Neue Regeln seit 30.7.2026.
+=Papiere
+==Registrierung
+Alle Betreiber und Drohnen im System IHATTYS.
+Passt eine fremde Drohne nicht ins System, ist sie verboten.
+#Einreise
+Ohne Schreiben vom Amt SHGM behaelt der Zoll die Drohne.
+==Fuehrerschein
+Amateur-Schein P0 bis 4_kg.
+Auslaen~dische Scheine prueft das Amt SHGM, dazu Schulung und Erlaubnis.
+==Versicherung
+Nicht geprueft. Beim Amt SHGM fragen.
+==Mindestalter
+10_Jahre
+=Drohnenklassen
+==Welche habe ich?
+Die Tuerkei nutzt M-Klassen. Fuer Hobby zaehlt fast immer M0.
+==Spielzeug
+Fliegt hoechs~tens 10_m weit und 20_m hoch.
+#Papiere
+Keine.
+==M0 bis 4 kg
+Auch Drohnen unter 500_g, die kein Spiel~zeug sind.
+#Ueber Menschen
+Menschen~mengen: nein.
+#Grenzen
+- nur am Tag
+- 120_m hoch
+- in Sicht~weite
+#Papiere
+IHATTYS und Schein P0.
+==Ueber 4 kg
+Hoehere Klasse, hoeherer Schein. Fuer Hobby nicht vorge~sehen.
+==Eigenbau
+Muss ins System IHATTYS passen. Vorher SHGM fragen.
+=Sendeleistung
+==Kurz gesagt
+2,4_GHz: 100_mW
+868_MHz: 25_mW
+5,8_GHz: 25_mW
+Wie in der EU.
+Das Tool "Alles legal": "Anderes EU-Land" waehlen.
+==2,4 GHz Steuerung
+#Erlaubt
+100_mW EIRP
+2400 - 2483,5_MHz
+Fuer Sprung~verfahren wie ELRS mit LBT.
+==868 MHz Steuerung
+#Erlaubt
+25_mW ERP
+868,0 - 868,6_MHz
+915_MHz (FCC) nicht benutzen.
+==5,8 GHz Video (VTX)
+#Erlaubt
+25_mW EIRP
+5725 - 5875_MHz
+=Flugzonen
+==Gruene Zone
+#Regel
+Frei bis zur Hoehe, die dort steht.
+==Rote Zone
+#Regel
+Gesperrt.
+#Wen fragen?
+Die Stelle, die gesperrt hat.
+==Orange Zone
+#Regel
+Fuer jemand anderen reser~viert.
+==Alles andere
+#Regel
+Nur mit Erlaubnis des Gouver~neurs (Valilik).
+==Militaer
+#Regel
+Fliegen und Filmen verboten.
+=Antrag und Kontakt
+==Antrag stellen
+Im System IHATTYS, mindestens 20_Tage vorher. *
+* aus Ratgebern
+==Luftfahrtamt SHGM
+ihadestek|@shgm.gov.tr
+Sitz: Ankara
+==Gouverneur
+Valilik der Provinz: Fluege ausser~halb gruener Zonen.
+==Vor der Reise
+Zuerst SHGM anschrei~ben, erst dann die Drohne einpacken.
+=Karte
+IHATTYS auf
+shgm.gov.tr
+=Quellen und Stand
+SHT-IHA vom 30.7.2026 (SHGM), BTK 5/2026, Ratgeber. Ueber~gangs~zeit bis 31.7.2027.
+Stand 30.12.2026. Ohne Gewaehr. Vor Ort zaehlt das Gesetz.

@@ -1,45 +1,47 @@
-#Merke
-EIRP = Sender plus
-Antenne. 25 mW mit
-2-dBi-Antenne sind schon
-40 mW EIRP!
-#Video 5,8 GHz
-25 mW EIRP (14 dBm)
-nur 5725-5875 MHz
-#ELRS 2,4 GHz
-100 mW EIRP (20 dBm)
-2400-2483,5 MHz
-Nur mit Stoerschutz: in
-ELRS die Fassung mit LBT
-(CE)
-#ELRS 868 MHz
-25 mW ERP
-868,0-868,6 und
-868,7-869,2 MHz mit
-Stoerschutz oder kurzer
-Sendezeit (1 % / 0,1 %)
-500 mW ERP nur
-869,4-869,65 MHz (10 %)
-915 MHz (FCC): nicht
-fuer Europa
-#WLAN-Video 5 GHz
-Drohnen: 5170-5250 MHz,
-200 mW EIRP. 5250-5725
-MHz ist fuer Drohnen
-verboten
-#Mehr Leistung?
-Nur mit Amateurfunk-
-Zulassung und nach deren
-Regeln
-#Gilt wo?
-2,4 und 5,8 GHz: gleich
-in EU, Schweiz, Island,
-Norwegen, UK
-(CEPT 70-03, Feb. 2025)
-868 MHz: Deutschland
-#Quelle
-Bundesnetzagentur Vfg
-91/2025, 136/2022
-#Stand 29.12.2026
-Ohne Gewaehr. Vor Ort
-zaehlt das Gesetz.
+=Kurz gesagt
+2,4_GHz: 100_mW
+868_MHz: 25_mW
+5,8_GHz: 25_mW
+Das Tool "Alles legal" stellt es ein.
+#Achtung
+Es zaehlt, was die Antenne abstrahlt (EIRP). 25_mW mit 2-dBi-Antenne sind schon 40_mW!
+=2,4 GHz Steuerung
+#Erlaubt
+100_mW EIRP (20_dBm)
+2400 - 2483,5_MHz
+#Bedingung
+Nur mit Stoer~schutz: ELRS in der Fassung mit LBT (CE).
+#Am Sender
+50_mW einstellen. Mit Antenne sind das ca._80_mW EIRP.
+=868 MHz Steuerung
+#Erlaubt
+25_mW ERP
+868,0 - 868,6_MHz
+868,7 - 869,2_MHz
+Mit Stoer~schutz oder kurzer Sende~zeit.
+#Mehr
+500_mW ERP nur in 869,4 - 869,65_MHz, 10 % Sende~zeit.
+=915 MHz Steuerung
+#Verboten
+915_MHz ist die US-Variante (FCC). In Europa nicht benutzen.
+=5,8 GHz Video (VTX)
+#Erlaubt
+25_mW EIRP (14_dBm)
+5725 - 5875_MHz
+Gilt analog und digital.
+#Kanal
+Siehe Haupt~menue: Video~kanaele.
+#DJI
+Region Europa lassen, kein FCC-Modus.
+=WLAN-Video 5 GHz
+#Erlaubt
+200_mW EIRP
+5170 - 5250_MHz
+#Verboten
+5250 - 5725_MHz ist fuer Drohnen tabu.
+=Mehr Leistung?
+Nur mit Amateur~funk-Zulas~sung und nach deren Regeln.
+Ein Modell~flug-Verein aendert daran nichts.
+=Quellen und Stand
+CEPT 70-03 (Feb. 2025), EU 2025/105, Bundes~netz~agentur Vfg 91/2025 und 136/2022, BAKOM.
+Stand 30.12.2026. Ohne Gewaehr.

@@ -1,35 +1,49 @@
-#Papiere
-Deine Registrierung und
-A1/A3 aus Deutschland
-gelten.
-- Haftpflicht ab 250 g
-  Pflicht: 1 Mio Franken
-- Pilot ab 12, juenger
-  nur mit Aufsicht (16+)
-#Regeln
-- 120 m, Sichtweite, FPV
-  nur mit Beobachter
-- Nacht: gruenes
-  Blinklicht
-- Einsatz mit Blaulicht:
-  sofort landen
-- Privatgrund: Start nur
-  mit Erlaubnis
-- Zonen auf der Karte:
-  Flugplaetze,
-  Wildtiere, Militaer,
-  Kernkraftwerke,
-  Kantone
-#Vor jedem Flug
-Karte und DABS pruefen
-#Karte
+=Kurz gesagt
+Es gelten die EU-Regeln: 150_m weg von Orten, 120_m hoch, FPV mit Beob~achter.
+- nachts gruenes Blink~licht
+- vor jedem Flug Karte und DABS ansehen
+=Papiere
+==Registrierung
+Deine Regis~trierung aus Deutsch~land gilt. Nummer an die Drohne.
+==Fuehrerschein
+Dein A1/A3-Nachweis aus Deutsch~land gilt.
+==Versicherung
+Haft~pflicht ab 250_g: 1_Mio Franken.
+==Mindestalter
+12_Jahre. Juenger nur mit Aufsicht (ab 16).
+=Drohnenklassen@klassen
+=Sendeleistung@funk
+=Flugzonen
+==Wie pruefe ich das?
+Auf map.geo.admin.ch die Zone antippen: dort stehen Regel und Stelle, die eine Ausnahme gibt.
+==Flugplatz
+#Wen fragen?
+Den Flug~platz~leiter oder die Flug~siche~rung laut Karte.
+==Militaer
+#Wen fragen?
+Stelle laut Karte.
+==Natur
+Wild- und Wasser~vogel-Reservate.
+#Regel
+Verboten ohne Ausnahme.
+#Wen fragen?
+Den Kanton.
+==Kantone, Kraftwerke
+Kantone und Orte haben eigene Zonen. Karte antippen.
+==Kurzfristig gesperrt
+DABS: neue Sperr~ungen, taeglich um 16_Uhr fuer morgen.
+==Einsatz, Grundstueck
+Blau~licht: sofort landen.
+Privat~grund: Start nur mit Erlaubnis.
+=Antrag und Kontakt
+==Wer entscheidet?
+Immer die Stelle, die auf der Karte bei der Zone steht.
+==Luftfahrtamt BAZL
+bazl.admin.ch
+Kategorie "speziell" und Fragen.
+=Karte
 map.geo.admin.ch
 skybriefing.com (DABS)
-#Funk
-BAKOM fragen, hier nicht
-geprueft
-#Quelle
-bazl.admin.ch
-#Stand 29.12.2026
-Ohne Gewaehr. Vor Ort
-zaehlt das Gesetz.
+=Quellen und Stand
+bazl.admin.ch, BAKOM.
+Stand 30.12.2026. Ohne Gewaehr. Vor Ort zaehlt das Gesetz.

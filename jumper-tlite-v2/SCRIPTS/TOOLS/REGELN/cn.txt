@@ -1,0 +1,108 @@
+=Kurz gesagt
+- jede Drohne online anmelden (UOM)
+- unter_250_g: 50_m hoch
+- sonst 120_m
+- Peking: Drohnen verboten, auch im Koffer
+- EU-Papiere gelten nicht
+=Papiere
+==Registrierung
+Jede Drohne, auch unter_250_g, mit Klar~namen:
+uom.caac.gov.cn
+Geht mit Pass, braucht aber eine chine~sische Handy~nummer. *
+* Quellen sind sich uneins.
+#Strafe
+Bis 200_Yuan, schwer: 2.000 bis 20.000.
+==Fuehrerschein
+Unter 4_kg im freien Luftraum: keiner. Regeln trotzdem kennen.
+==Versicherung
+Hobby bis 4_kg: keine Pflicht. Ab 4_kg und Gewerbe: Pflicht.
+==Mindestalter
+Keine feste Zahl. Kinder nur mit Erwach~senem daneben.
+=Drohnenklassen
+==Welche habe ich?
+Es zaehlt Leer~gewicht, Start~gewicht UND Tempo. Die C-Klassen gelten hier nicht.
+==Winzig bis 250 g
+Leer unter_250_g, hoechs~tens 50_m hoch und 40_km/h schnell.
+Eine schnelle FPV-Drohne ist deshalb "Leicht"!
+#Ueber Menschen
+Menschen~mengen nur mit Antrag.
+#Papiere
+Anmeldung in UOM.
+==Leicht bis 4 kg
+Leer bis 4_kg, Start bis 7_kg, bis 100_km/h.
+#Ueber Menschen
+Menschen~mengen nur mit Antrag.
+#Papiere
+Anmeldung in UOM. Sendet Kennung im Flug.
+#Hoehe
+120_m
+==Klein bis 15 kg
+Leer bis 15_kg, Start bis 25_kg.
+#Papiere
+Anmeldung, Fuehrer~schein und Ver~sicherung.
+==Eigenbau
+Muss Kennung senden und die chine~sischen Normen erfuellen. Fuer Gaeste kaum moeglich.
+==Regeln fuer alle
+- in Sicht~weite
+- nachts Licht an
+- bemannte Flug~zeuge haben Vorrang
+=Sendeleistung
+==Kurz gesagt
+5,8_GHz: 25_mW
+2,4_GHz: Leistung nicht geprueft
+Nur Geraete mit chine~sischer Zulas~sung.
+Das Tool "Alles legal" kennt China nicht.
+==2,4 GHz Steuerung
+#Erlaubt
+2400 - 2476_MHz
+#Achtung
+Schmaler als in Europa! ELRS nutzt mehr.
+Leistung: nicht gefunden.
+==868 und 915 MHz
+Fuer Drohnen nicht vorge~sehen. Nicht benutzen.
+==5,8 GHz Video (VTX)
+#Erlaubt
+25_mW EIRP (14_dBm)
+5725 - 5829_MHz
+#Kanaele
+R4, R5, F2, F3, F4
+=Flugzonen
+==Freier Luftraum
+Auf der UOM-Karte gruen (Shi Fei).
+#Regel
+Unter 250_g bis 50_m, sonst bis 120_m ohne Antrag.
+==Kontrollierter Raum
+Alles ueber 120_m, dazu Zonen um:
+- Flug~haefen
+- Grenzen
+- Militaer, Gefaeng~nis
+- Kraft~werk, Tank~stelle
+- Bahn, Autobahn, Hafen
+- Denk~maeler
+- Funk~anlagen
+#Regel
+Nur mit Antrag.
+#Strafe
+Bis 500_Yuan, schwer: bis 10.000 und Drohne weg.
+==Peking
+Im ganzen Stadt~gebiet verboten: auch Mitnehmen und Besitzen von Drohnen und Teilen. Der Zoll nimmt sie ab.
+==Menschenmengen
+Nur mit Antrag.
+==Grossereignisse
+Sperrung kommt 24 Stunden vorher. Karte am Flugtag pruefen.
+==Vermessen
+Fuer Auslaen~der verboten. Strafe ab 100.000_Yuan.
+=Antrag und Kontakt
+==Antrag stellen
+UOM: uom.caac.gov.cn
+Bis 12_Uhr am Tag davor. Antwort bis 21_Uhr.
+1 Stunde vor dem Start noch einmal melden.
+==Luftfahrtamt CAAC
+caac.gov.cn
+==Vor der Reise
+Auswaer~tiges Amt: Hinweise zu China lesen.
+=Karte
+uom.caac.gov.cn
+=Quellen und Stand
+Verordnung Nr. 761 (gov.cn), CAAC, MIIT, Auswaer~tiges Amt.
+Stand 30.12.2026. Ohne Gewaehr. Vor Ort zaehlt das Gesetz.

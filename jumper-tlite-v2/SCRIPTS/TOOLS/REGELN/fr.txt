@@ -1,42 +1,57 @@
-#Papiere
-Deine Registrierung und
-A1/A3 aus Deutschland
-gelten.
-- Pilot ab 14
-- Haftpflicht: Deckung
-  vorher klaeren
-#Ab 800 g extra
-Drohne einzeln anmelden
-(AlphaTango) und
-Fernkennung senden.
-Stand 9/2025, 2026 evtl.
-geaendert: vorher
-pruefen!
-#Regeln
-- 120 m, nahe
-  Flugplaetzen und
-  Militaerzonen oft nur
-  50 m
-- 150 m zu Menschen und
-  Fahrzeugen
-- nicht ueber
-  oeffentlichem Raum im
-  Ort
+=Kurz gesagt
+Es gelten die EU-Regeln: 150_m weg von Orten, 120_m hoch, FPV mit Beob~achter.
+- nicht im Ort, auch nicht 50_m daneben
 - nicht nachts
-- FPV nur mit zweiter
-  Person
-- nicht ueber AKW,
-  Militaer, Gefaengnis,
-  Denkmal, Reservat,
-  Nationalpark
+- ab 800_g extra anmelden und Signal senden
+=Papiere
+==Registrierung
+Deine Regis~trierung aus Deutsch~land gilt. Nummer an die Drohne.
+#Ab 800_g
+Drohne einzeln bei AlphaTango anmelden und Fern~kennung senden. Stand 9/2025, vorher pruefen!
+==Fuehrerschein
+Dein A1/A3-Nachweis aus Deutsch~land gilt.
+==Versicherung
+Haft~pflicht: Deckung vorher klaeren.
+==Mindestalter
+14_Jahre. Juenger nur mit Begleiter ab 16.
+=Drohnenklassen@klassen
+=Sendeleistung@funk
+=Flugzonen
+==Ort und Stadt
+#Regel
+Fuer Hobby verboten ueber oeffent~lichem Raum und bis 50_m neben dem Ort.
+#Wen fragen?
+Praefektur
+==Flughafen
+#Regel
+Im Umkreis bis 10_km sinkt die Hoehe: oft 50_m oder ganz verboten. Zahl steht auf der Karte.
+#Hoeher?
+Flug~siche~rung des Luft~raums fragen, sonst den Platz.
+==Militaer, Kernkraft
+#Regel
+Verboten, auch Gefaeng~nis und Denkmal.
 #Strafe
-Verbotszone: bis 6
-Monate Haft, bis 75.000
-Euro
-#Karte
+Bis 6_Monate Haft, bis 75.000_Euro.
+==Natur
+#Regel
+National~park und Reservat: verboten.
+#Wen fragen?
+Verwaltung des Parks.
+==Nacht
+#Regel
+Verboten.
+#Ausnahme
+Praefektur, 30_Tage vorher.
+=Antrag und Kontakt
+==Praefektur
+Ort, Nacht. Antrag mind._30_Tage vorher.
+==Luftfahrtamt DGAC
+ecologie.gouv.fr
+#Fragen zur Karte
+dgac-carte-drones|@aviation-civile|.gouv.fr
+=Karte
 geoportail.gouv.fr
-#Quelle
-service-public.gouv.fr
-#Stand 29.12.2026
-Ohne Gewaehr. Vor Ort
-zaehlt das Gesetz.
+Ebene: Restrictions drones
+=Quellen und Stand
+DGAC, service-public (23.9.2025).
+Stand 30.12.2026. Ohne Gewaehr. Vor Ort zaehlt das Gesetz.

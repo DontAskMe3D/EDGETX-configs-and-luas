@@ -1,0 +1,114 @@
+=Kurz gesagt
+Hobby (Recre~ational):
+- TRUST-Test machen
+- ab 250_g regis~trieren (5_Dollar)
+- hoechstens 400_ft (120_m)
+- FPV mit Beob~achter
+- ab 250_g Remote ID noetig!
+EU-Papiere gelten nicht.
+=Papiere
+==Kurzliste
+- TRUST-Beschei~nigung
+- FAA-Nummer
+- Remote ID
+- Ausweis
+==Registrierung
+#Ab 250_g
+FAADroneZone, 5_Dollar, 3_Jahre. Nummer aussen an die Drohne.
+#Fremd angemeldet
+Mit Remote ID: "Notice of Identi~fication" in FAADroneZone abgeben.
+==Fuehrerschein
+#TRUST
+Kosten~loser Online-Test. Beschei~nigung mitnehmen.
+Nicht fuer Geld fliegen, sonst Part 107.
+==Versicherung
+Vom Bund nicht vorge~schrieben. Deckung in USA pruefen!
+==Mindestalter
+Keins beim Bund gefunden.
+=Drohnenklassen
+==Keine C-Klassen
+Die USA kennen C0 bis C4 nicht. Es zaehlt: unter oder ab 250_g, Hobby oder Beruf.
+==Unter 250 g
+#Ueber Menschen
+Niemand gefaehr~den. Clubs verbieten es.
+#Papiere
+TRUST. Keine Regis~trierung, kein Remote ID bei Hobby.
+==Ab 250 g
+#Ueber Menschen
+Niemand gefaehr~den. Clubs verbieten es.
+#Papiere
+- TRUST
+- Regis~trierung
+- Remote ID, sonst nur auf FRIA-Feld
+==Beruf (Part 107)
+Eigener Test bei der FAA. Ueber Menschen nur in den Katego~rien 1 bis 4.
+==Regeln fuer alle
+- 400_ft (120_m)
+- in Sicht~weite
+- FPV: Beob~achter neben dir
+- Regeln eines Verbands (CBO) einhalten
+- Flugzeug hat Vorrang
+=Sendeleistung
+==Kurz gesagt
+2,4_GHz: 1_W
+902-928_MHz: 1_W
+5,8_GHz: 1_W
+Nur mit FCC-Zulas~sung.
+Das Tool "Alles legal" kennt die USA nicht.
+==2,4 GHz Steuerung
+#Erlaubt
+1_W am Sender
+2400 - 2483,5_MHz
+Antenne bis 6_dBi.
+==915 MHz Steuerung
+#Erlaubt
+1_W am Sender
+902 - 928_MHz
+#Achtung
+868_MHz aus Europa ist hier verboten!
+==5,8 GHz Video (VTX)
+#Digital
+DJI und andere mit FCC-Nummer: bis 1_W, 5725 - 5850_MHz.
+#Analog
+Sender ohne FCC-Nummer: nur mit Amateur~funk-Lizenz (Techni~cian).
+#Als Gast
+Pruefen, ob deine Funk~lizenz in den USA gilt.
+=Flugzonen
+==Wo frei fliegen?
+Luftraum "Class G" bis 400_ft (120_m). In der App B4UFLY oder einer LAANC-App nachsehen.
+==Flughafen
+Klasse B, C, D und E am Boden.
+#Regel
+Nur mit Freigabe.
+#Wie?
+LAANC: per App, meist in Sekunden, bis zur Hoehe im Feld.
+Sonst FAADroneZone.
+==FRIA-Feld
+Gelaende von Clubs. Nur dort darfst du ohne Remote ID fliegen.
+Wichtig fuer Eigenbau!
+==Sperrgebiet, TFR
+Washington, Stadien, Militaer, Praesident.
+#Wo sehen?
+tfr.faa.gov
+==Nationalpark
+Start und Landung verboten.
+#Wen fragen?
+Park~leitung (NPS)
+==Stadt und Staat
+Eigene Regeln fuer Start~plaetze. Stadt oder Park fragen.
+=Antrag und Kontakt
+==Freigabe Flughafen
+LAANC-App oder faadronezone|.faa.gov
+Bis 90_Tage vorher moeglich.
+==Luftfahrtamt FAA
+faa.gov/uas
+==Clubs
+AMA
+modelaircraft.org
+Regeln, Plaetze, FRIA-Felder
+=Karte
+App: B4UFLY
+faa.gov/uas
+=Quellen und Stand
+faa.gov, 49 USC 44809, FCC 15.247, AMA.
+Stand 30.12.2026. Ohne Gewaehr. Vor Ort zaehlt das Gesetz.

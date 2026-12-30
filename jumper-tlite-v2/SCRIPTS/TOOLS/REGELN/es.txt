@@ -1,25 +1,60 @@
-#Papiere
-Deine Registrierung und
-A1/A3 aus Deutschland
-gelten.
-- Eigenbau: Pilot ab 14
-- Versicherung: AESA
-  widerspricht sich (A3
-  unter 20 kg befreit /
-  Pflicht). Lieber
-  versichert fliegen
-#Regeln
-- A3: 150 m zu Wohn-,
-  Gewerbe-, Industrie-,
-  Erholungsgebiet
-- 120 m hoch
-- FPV nur mit Beobachter
-- Zonen: Flugplaetze,
-  Militaer und mehr
-#Karte
+=Kurz gesagt
+Es gelten die EU-Regeln: 150_m weg von Orten, 120_m hoch, FPV mit Beob~achter.
+- im Ort: 5_Tage vorher melden
+- Flug~plaetze: 6 x 5_km Sperr~zone
+=Papiere
+==Registrierung
+Deine Regis~trierung aus Deutsch~land gilt. Nummer an die Drohne.
+==Fuehrerschein
+Dein A1/A3-Nachweis aus Deutsch~land gilt.
+==Versicherung
+A1 und A3 unter 20_kg: frei. A2: Pflicht. Lieber immer versichert fliegen.
+==Mindestalter
+- C0: 12_Jahre
+- Eigenbau: 14_Jahre
+- sonst 16_Jahre
+=Drohnenklassen@klassen
+=Sendeleistung@funk
+=Flugzonen
+==Ort, Stadt, Strand
+#Regel
+Betreiber mit Regis~trierung muessen den Flug 5_Tage vorher beim Innen~ministe~rium melden.
+A1 ab 250_g: 5_m zu Gebaeuden.
+Eigenbau ab 250_g (A3): hier nicht erlaubt, 150_m Abstand.
+#Wo melden?
+interior.gob.es
+==Flugplatz
+#Bis 45_m Hoehe
+6_km vor und hinter der Bahn, 5_km zu jeder Seite.
+#Ueber 45_m
+10_km und 7,5_km.
+#Heliport
+2,5_km rundum.
+#Regel
+Nur nach Absprache.
+#Wen fragen?
+Betreiber des Platzes, dazu Flug~siche~rung.
+==Kontrollzone
+Ausser~halb der Flug~platz~zone in Sicht~weite bis 60_m Hoehe ohne Absprache.
+Hoeher: Flug~siche~rung ENAIRE.
+==Militaer, Anlagen
+Haefen, Klinik, Energie, Militaer.
+#Wen fragen?
+Betreiber laut Karte.
+==Natur
+#Wen fragen?
+Verwaltung des Schutz~gebiets.
+=Antrag und Kontakt
+==Dauer
+Absprache mit Flug~platz: Antwort bis zu 1 Monat, Standard~faelle 72 Stunden.
+==Innenministerium
+interior.gob.es
+Fluege im Ort
+==Luftfahrtamt AESA
+seguridadaerea|.gob.es
+=Karte
 ENAIRE Drones
-#Quelle
-seguridadaerea.gob.es
-#Stand 29.12.2026
-Ohne Gewaehr. Vor Ort
-zaehlt das Gesetz.
+drones.enaire.es
+=Quellen und Stand
+AESA-Leitfaden Zonen (RD 517/2024), drohnen.de.
+Stand 30.12.2026. Ohne Gewaehr. Vor Ort zaehlt das Gesetz.

@@ -1,26 +1,68 @@
-#Papiere
-Deine Registrierung und
-A1/A3 aus Deutschland
-gelten.
-- Versicherung Pflicht:
-  spezielle Luftfahrt-
-  Haftpflicht, 750.000
-  SZR. Normale
-  Privathaftpflicht
-  reicht nicht
-- Pilot ab 16
-#Regeln
-EU-Grundregeln: A3, 150
-m, 120 m hoch,
-Beobachter bei FPV.
-Flughaefen, Flugplaetze,
-Sperrgebiete: nur mit
-Bewilligung
-#Karte
+=Kurz gesagt
+Es gelten die EU-Regeln: 150_m weg von Orten, 120_m hoch, FPV mit Beob~achter.
+- Flug~hafen: Freigabe per App
+- Versicherung mit 750.000_SZR
+- Wien: Sperr~gebiet
+=Papiere
+==Registrierung
+Deine Regis~trierung aus Deutsch~land gilt. Nummer an die Drohne.
+==Fuehrerschein
+Dein A1/A3-Nachweis aus Deutsch~land gilt.
+==Versicherung
+Pflicht: Luftfahrt-Haft~pflicht ueber 750.000_SZR. Normale Privat~haft~pflicht reicht nicht.
+==Mindestalter
+16_Jahre
+=Drohnenklassen@klassen
+=Sendeleistung@funk
+=Flugzonen
+==Kontrollzone
+Graz, Innsbruck, Klagen~furt, Linz, Salzburg, Wien.
+#Regel
+Nur mit Zustim~mung des Towers.
+#Ausnahme
+Unter 250_g und bis 30_m Hoehe.
+#Wie?
+Flugplan in der App Dronespace abgeben.
+==Flugplatzzone
+Enger Bereich um die sechs Flug~haefen.
+#Regel
+Nur mit Bewilli~gung von Austro Control (Antrag, kostet Geld).
+==Kleiner Flugplatz
+In der App orange Kreise.
+#Regel
+Verboten waehrend der Betriebs~zeit.
+#Wen fragen?
+Platz anrufen: Wann ist zu?
+==Wien und Seen
+#Sperrgebiete
+Wien (LO R 15), Neusiedler See (LO R 16), Rhein~delta (LO R 18).
+#Regel
+Nur mit Bewilli~gung von Austro Control.
+#Ausnahmen
+Unter 250_g und bis 30_m Hoehe. Neusiedler See: im August und September frei, aber Natur~schutz fragen.
+==Militaer
+#Regel
+Nur mit Zustim~mung der Militaer~flug~leitung am Ort oder des Ministe~riums fuer Landes~vertei~digung.
+==Naturschutz
+Steht nicht auf der Karte!
+#Wen fragen?
+Die Landes~regierung.
+==Kurzfristig gesperrt
+Bei Veranstal~tungen. Vor jedem Flug in der App nachsehen.
+=Antrag und Kontakt
+==Austro Control
+dronespace|@austrocontrol.at
++43 5 1703 7111
+==Antrag stellen
+Ca. 2_Wochen vorher per Mail. Kostet Geld.
+#Dazu gehoert
+- Zeitraum
+- Plan mit Flug~bereich und Absper~rung
+- Ausweis~kopie
+- Versicherung
+=Karte
 map.dronespace.at
 App: Dronespace
-#Quelle
-oesterreich.gv.at
-#Stand 29.12.2026
-Ohne Gewaehr. Vor Ort
-zaehlt das Gesetz.
+=Quellen und Stand
+dronespace.at, oesterreich.gv.at.
+Stand 30.12.2026. Ohne Gewaehr. Vor Ort zaehlt das Gesetz.

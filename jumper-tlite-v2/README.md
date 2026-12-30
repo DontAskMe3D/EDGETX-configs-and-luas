@@ -12,11 +12,11 @@ Passende Betaflight-Presets: [betaflight-presets](https://github.com/DontAskMe3D
 | --- | --- |
 | **ELRS Presets** | Race, Freestyle oder Long Range auf Knopfdruck, darunter jede Einstellung einzeln |
 | **Finder Drohne** | Verlorene Drohne suchen: Töne nach Signalstärke, letzte Position, QR-Code fürs Handy |
-| **Finder Probelauf** | Derselbe Finder mit erfundenem Absturz zum Ausprobieren, sendet nichts und lässt echte Daten in Ruhe |
-| **Spickzettel** | Drohnenregeln, Sendeleistungen und Videokanäle ohne Internet: Deutschland und elf weitere Länder |
-| **ELRS-Intern / ELRS-Extern** | Schaltet das Modell auf das interne oder externe Modul um |
-| **ELRS WLAN / ELRS Bluetooth** | Startet WLAN oder den Bluetooth-Joystick im Sendemodul |
-| **ELRS Alles legal** | Land wählen, dann Funke 50 mW (868 MHz: 25 mW), Videosender 25 mW, erlaubter Kanal. Bleibt in der Drohne gespeichert |
+| **Finder Test** | Derselbe Finder mit erfundenem Absturz zum Ausprobieren, sendet nichts und lässt echte Daten in Ruhe |
+| **Spickzettel** | Drohnenklassen, Sendeleistungen, Flugzonen, Kontakte und Videokanäle ohne Internet: Deutschland, elf weitere Länder in Europa, USA, China und Türkei |
+| **ELRS intern / ELRS extern** | Schaltet das Modell auf das interne oder externe Modul um |
+| **ELRS WLAN / Bluetooth** | Startet WLAN oder den Bluetooth-Joystick im Sendemodul |
+| **Alles legal** | Land wählen, dann Funke 50 mW (868 MHz: 25 mW), Videosender 25 mW, erlaubter Kanal. Bleibt in der Drohne gespeichert |
 | **tasten** (Telemetrie) | Startet die Tools direkt per Trimmtaster |
 | **gpslog** (Telemetrie) | Schreibt Flüge als GPX und merkt sich die letzte Position für den Finder |
 
@@ -27,6 +27,10 @@ Passende Betaflight-Presets: [betaflight-presets](https://github.com/DontAskMe3D
 3. Auf der Funke **SYS → Tools** öffnen.
 
 Für den Positionsspeicher zusätzlich im Modell unter **Display** eine Seite auf **Script → gpslog** stellen. Solange ein Tool offen ist, pausiert gpslog.
+
+## Reihenfolge in der Tool-Liste
+
+EdgeTX sortiert die Liste nach dem Namen. Damit häufige Tools oben stehen, beginnen die Namen hier mit drei unsichtbaren Zeichen: ein Sortierbyte, dann `0x1F 0x12` (zeichnet an Position 18 weiter). Das ist für Schwarz-Weiß-Funken gedacht, Farbfunken zeigen dort womöglich Kästchen. Der Name darf dadurch höchstens 13 Zeichen haben. Tools ohne diese Zeichen landen am Ende der Liste.
 
 ## ELRS Presets
 
@@ -77,10 +81,10 @@ Einrichten im Modell (Mode 2):
 
 ![Spickzettel](bilder/spickzettel.png)
 
-- Drehrad blättert zeilenweise, **ENT** seitenweise, **RTN** geht zurück.
-- Die Texte sind einfache Dateien in `SCRIPTS/TOOLS/REGELN`, höchstens 24 Zeichen je Zeile, `#` macht eine Überschrift.
-- **Stick-Befehle** startet das Tool `sticks.lua` ([Stick Commands](https://github.com/DHaacke/Mambo-Tango)), das hier nicht beiliegt.
-- Stand 29.12.2026, ohne Gewähr. Für Belgien und Polen waren die Behördenseiten nicht lesbar, diese Angaben sind mit `*` markiert.
+- Aufbau wie Ordner: Land, Thema, Unterpunkt, Text. Jedes Land hat dieselben Themen: Kurz gesagt, Papiere, Drohnenklassen, Sendeleistung, Flugzonen, Antrag und Kontakt, Karte. Bei Deutschland kommt **Verein, mehr Rechte** dazu.
+- Drehrad wählt oder blättert, **ENT** öffnet oder blättert seitenweise, **RTN** geht eine Ebene zurück. `>` heißt: Hier kommen weitere Unterpunkte.
+- Die Texte sind einfache Dateien in `SCRIPTS/TOOLS/REGELN`. Das Format steht oben in `Spickzettel.lua`: `=` macht einen Punkt, `==` einen Unterpunkt, `#` eine Überschrift. Den Umbruch macht das Skript.
+- Stand 30.12.2026, ohne Gewähr. Angaben, die nur aus Ratgebern stammen, sind mit `*` markiert. „Nicht geprüft“ steht dort, wo keine Quelle zu finden war.
 - Die Presets **Freestyle** und **Long Range** stellen den Videosender auf die stärkste Stufe. In der EU sind ohne Amateurfunk-Zulassung nur 25 mW EIRP erlaubt.
 
 ## Alles legal

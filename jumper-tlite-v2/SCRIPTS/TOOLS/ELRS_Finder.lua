@@ -1,4 +1,4 @@
--- TNS| Finder Drohne|TNE
+-- TNS|Finder Drohne|TNE
 -- Verlorene Drohne suchen: Signalstaerke mit Toenen, feste Sendeleistung,
 -- letzte GPS-Position und vermuteter Aufschlagpunkt mit QR-Code fuers Handy.
 

@@ -1,29 +1,50 @@
-#Papiere
-Deine Registrierung und
-A1/A3 aus Deutschland
-gelten.
-- Pilot ab 16. Juenger
-  nur unter 250 g oder
-  mit Aufsicht
-- Versicherung: nichts
-  gefunden, vorher
-  klaeren
-#Regeln
-- A3: 150 m zu Wohn-,
-  Gewerbe-, Industrie-,
-  Erholungsgebiet
-- 120 m hoch
-- Beobachter bei FPV
-- in Zonen oft Flug in
-  DroneMap anmelden:
-  Orte, Bahn, Strassen,
-  Flugplaetze,
-  Schutzgebiete,
-  Stauseen, Strom
-#Karte
+=Kurz gesagt
+Es gelten die EU-Regeln: 150_m weg von Orten, 120_m hoch, FPV mit Beob~achter.
+- DroneMap pruefen, Flug dort oft vorher eintragen
+- viele Zonen: Bahn, Strom, Natur
+=Papiere
+==Registrierung
+Deine Regis~trierung aus Deutsch~land gilt. Nummer an die Drohne.
+==Fuehrerschein
+Dein A1/A3-Nachweis aus Deutsch~land gilt.
+==Versicherung
+Pflicht fuer A2, bei A3 ab 4_kg (1_Mio Kronen). Sonst freiwillig.
+==Mindestalter
+16_Jahre. Juenger nur unter_250_g oder mit Aufsicht.
+=Drohnenklassen@klassen
+=Sendeleistung@funk
+=Flugzonen
+==Flughafen
+#Zone LKR314
+In der Kontroll~zone gibt es Felder mit einer Hoehe. Bis dort frei, darueber nur nach Absprache.
+#Wo sehen?
+DroneMap antippen.
+==Bahn und Strom
+#Zonen
+LKR311 Bahn, LKR312 Umspann~werk und Leitung.
+#Regel
+Beding~ungen stehen in DroneMap.
+==Natur
+#Zone LKR318
+National~park, Schutz~gebiet, Land~schafts~schutz.
+#Regel
+Nur mit Beschei~nigung oder Entscheid.
+#Wen fragen?
+Die Natur~schutz~behoerde dort.
+==Verbotene Zonen
+LKP, z._B. Prag-Dejvice.
+#Wen fragen?
+Nur das Amt UCL.
+==Ort und Strasse
+Oft Flug in DroneMap eintragen: Zeit, Drohne, Betreiber~nummer.
+=Antrag und Kontakt
+==Luftfahrtamt UCL
+caa.gov.cz
+Verbots~zonen, Ausnahmen
+==Naturschutz
+Verwaltung des Parks oder Bezirks
+=Karte
 dronemap.gov.cz
-#Quelle
-letejtezodpovedne.cz
-#Stand 29.12.2026
-Ohne Gewaehr. Vor Ort
-zaehlt das Gesetz.
+=Quellen und Stand
+UCL, letejtezodpovedne.cz, drohnen.de.
+Stand 30.12.2026. Ohne Gewaehr. Vor Ort zaehlt das Gesetz.
