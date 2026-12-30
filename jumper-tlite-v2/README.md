@@ -70,7 +70,7 @@ Die Werte stammen aus [betaflight-presets](https://github.com/DontAskMe3D/betafl
 
 | Gruppe | Preset | Ab Betaflight |
 | --- | --- | --- |
-| Rates laden | Drei Profile (RACING, FREESTYL, CINEMA), Racing-Rates, Ruhig, Mobula8 | 4.4 |
+| Rates laden | Drei Profile (RACING, FREESTYL, CINEMA), Racing-Rates, Cinema, Mobula8 | 4.4 |
 | Gaskurve | Race 25/65, wie ab Werk | 4.4 |
 | Extras | Akku-Ausgleich, Dynamic Idle, GPS-Rückkehr (nur Werte) | 4.4 |
 | Extras | Launch Control (nur Werte), Turtle-Stopp | 2026.12 |
@@ -84,7 +84,7 @@ Die Werte stammen aus [betaflight-presets](https://github.com/DontAskMe3D/betafl
 
 Das Skript nutzt MSP über CRSF. Die Befehle sind im Quelltext von Betaflight 4.4.1, 4.5.2, 2025.12.1 und 2026.12.1 nachgelesen und in einer Simulation geprüft. An einer echten Drohne ist das Laden der Betaflight-Presets noch nicht getestet, also vorher ein Backup machen und ohne Propeller anfangen.
 
-- „Ruhig“ setzt Expo ausdrücklich auf 0. Im Preset `rates_ruhig.txt` fehlt dieser Wert, dort bleibt der alte stehen.
+- **Quellen der Rates:** RACING von [MinChan Kim](https://github.com/betaflight/firmware-presets/pull/99), FREESTYL nach [Oscar Liang](https://oscarliang.com/switch-rateprofile-betaflight/), CINEMA von [Alex Vanover](https://github.com/betaflight/firmware-presets/pull/96).
 
 ### Für eigene Änderungen
 

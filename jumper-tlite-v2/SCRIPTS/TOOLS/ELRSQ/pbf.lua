@@ -26,18 +26,18 @@ local function gas(mid, expo, hover)
   s[#s + 1] = { "prof", 0 }
   return s
 end
-local RACING, CINEMA = rates(0, 112, 90, 80, 70, 0), rates(3, 2, 2, 2, 50, 0)
+local RACING, CINEMA = rates(0, 112, 90, 80, 70, 0), rates(0, 100, 100, 100, 59, 1) -- CINEMA: Alex Vanover
 
 -- Name, bis zu 4 Zeilen Beschreibung (je 21 Zeichen), Schritte
 GROUPS = {
   { "Rates laden", {
-    { "Drei Profile", { "1 RACING 747 Grad/s", "2 FREESTYL 1000", "3 CINEMA 500", "Danach ist 1 aktiv." }, {
+    { "Drei Profile", { "1 RACING 747 Grad/s", "2 FREESTYL 1000", "3 CINEMA 488", "Danach ist 1 aktiv." }, {
       { "prof", 0 }, { "name", "RACING" }, RACING,
       { "prof", 1 }, { "name", "FREESTYL" }, rates(3, 18, 18, 18, 100, 70),
       { "prof", 2 }, { "name", "CINEMA" }, CINEMA,
       { "prof", 0 } } },
     { "Racing-Rates", { "MinChan Kim, bis 747", "Grad/s. Ins gerade", "aktive Profil." }, { RACING } },
-    { "Ruhig, Profil 3", { "Sanft, bis 500 Grad/s", "Danach ist Profil 1", "aktiv." },
+    { "Cinema, Profil 3", { "Alex Vanover, bis 488", "Grad/s. Danach ist", "Profil 1 aktiv." },
       { { "prof", 2 }, CINEMA, { "prof", 0 } } },
     { "Mobula8", { "Actual 190/490, Expo", "39. Ins gerade aktive", "Profil." }, { rates(3, 19, 19, 19, 49, 39) } },
   } },
