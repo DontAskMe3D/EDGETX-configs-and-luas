@@ -160,29 +160,68 @@ function startPreset(p)
   end)
 end
 
----------------------------------------------------------------- Anzeige
+---------------------------------------------------------------- Menue
+-- menu.id: "top", "bf", "group" (g), "info" (p), "funk", "video"; menu.title = Kopfzeile
+-- stack: Weg zurueck, mit Auswahl und oberster Zeile
+menu, stack = { id = "top" }, {}
+BFPART = "/SCRIPTS/TOOLS/ELRSQ/pbf.lua"
+
+function open(m)
+  if m.id == "bf" and not GROUPS then part(BFPART) end
+  stack[#stack + 1] = { menu, sel, top }
+  menu, sel, top, note = m, 1, 1, m.id == "info" and "ENT: laden  RTN: zurueck" or ""
+end
+
+function back()
+  local old = stack[#stack]
+  stack[#stack] = nil
+  menu, sel, top = old[1], old[2], old[3]
+  note = "ENT: waehlen"
+  if menu.id == "top" then      -- Betaflight-Teil wieder aus dem Speicher werfen
+    GROUPS, bfLoad = nil, nil
+    collectgarbage()
+  end
+end
+
 function rows()
-  local r = {}
-  for _, p in ipairs(PRESETS) do r[#r + 1] = { preset = p } end
-  for _, x in ipairs(ROWS) do
-    if F[x[1]] and not F[x[1]].hidden then r[#r + 1] = { key = x[1], label = x[2] } end
+  local r, id = {}, menu.id
+  local function add(x) r[#r + 1] = x end
+  local function sub(m) add({ open = m, label = m.title }) end
+  if id == "top" then
+    for _, p in ipairs(PRESETS) do add({ preset = p, label = p.name }) end
+    sub({ id = "bf", title = "Betaflight" })
+    sub({ id = "funk", title = "Funkmodul" })
+    sub({ id = "video", title = "Video" })
+  elseif id == "bf" then
+    add({ key = "qr", label = "Rates" })
+    add({ key = "qt", label = "Tune" })
+    for _, g in ipairs(GROUPS) do sub({ id = "group", g = g, title = g[1] }) end
+  elseif id == "group" then
+    for _, p in ipairs(menu.g[2]) do sub({ id = "info", p = p, title = p[1] }) end
+  elseif id == "funk" then
+    for _, x in ipairs(ROWS) do
+      if F[x[1]] and not F[x[1]].hidden then add({ key = x[1], label = x[2] }) end
+    end
+  elseif id == "video" then
+    if V and V.levels > 0 then
+      add({ key = "qb", label = "VTX Band" })
+      add({ key = "qc", label = "VTX Kanal" })
+      add({ key = "qp", label = "VTX Leist." })
+      add({ key = "qs", label = "VTX Pit" })
+      if F.vb and F.vc and F.send then add({ cmd = "gog", label = "[An Goggles]" }) end
+    else
+      add({ cmd = "load", label = "VTX: " .. (V and "nicht steuerbar"
+        or not connected and "keine Drohne" or vText or "lade...") })
+    end
+    if F.vb and F.vb.val > 0 then add({ cmd = "off", label = "[ELRS-VTX aus]" }) end
   end
-  if V and P and P.rate then
-    r[#r + 1] = { key = "qr", label = "Rates" }
-    r[#r + 1] = { key = "qt", label = "Tune" }
-  end
-  if V and V.levels > 0 then
-    r[#r + 1] = { key = "qb", label = "VTX Band" }
-    r[#r + 1] = { key = "qc", label = "VTX Kanal" }
-    r[#r + 1] = { key = "qp", label = "VTX Leist." }
-    r[#r + 1] = { key = "qs", label = "VTX Pit" }
-    if F.vb and F.vc and F.send then r[#r + 1] = { cmd = "gog", label = "[An Goggles]" } end
-  else
-    r[#r + 1] = { cmd = "load", label = "VTX: " .. (V and "nicht steuerbar"
-      or not connected and "keine Drohne" or vText or "lade...") }
-  end
-  if F.vb and F.vb.val > 0 then r[#r + 1] = { cmd = "off", label = "[ELRS-VTX aus]" } end
   return r
+end
+
+function ready(key)               -- ist der Wert schon aus der Drohne gelesen?
+  if key == "qr" or key == "qt" then return P and P.rate and true end
+  if string.sub(key, 1, 1) == "q" then return V and V.levels > 0 end
+  return F[key] and true
 end
 
 function value(key)
@@ -214,26 +253,25 @@ end
 
 function draw(list)
   lcd.clear()
-  lcd.drawText(1, 0, devName or "ELRS Presets", INVERS)
+  lcd.drawText(1, 0, menu.title or devName or "Presets", INVERS)
   if armed then
     lcd.drawText(98, 0, "ARMED", 0)
   elseif connected then
     lcd.drawText(98, 0, "LINK", 0)
   end
-  if loaded then
+  if menu.id == "info" then
+    for i, t in ipairs(menu.p[2]) do lcd.drawText(1, 1 + i * 10, t, 0) end
+  elseif loaded then
     for n = 0, 4 do
       local r = list[top + n]
       if r then
         local y, on = 10 + n * 9, (top + n == sel) and INVERS or 0
-        if r.preset then
-          lcd.drawText(1, y, "> " .. r.preset.name, on)
-        else
-          lcd.drawText(1, y, r.label, edit and 0 or on)
-          if r.key then
-            local e = edit and top + n == sel
-            local v = e and edit or r.key == "qb" and newBand or value(r.key)
-            lcd.drawText(66, y, valueText(r.key, v), e and INVERS + BLINK or 0)
-          end
+        lcd.drawText(1, y, r.label, edit and 0 or on)
+        if r.open then lcd.drawText(121, y, ">", 0) end
+        if r.key then
+          local e = edit and top + n == sel
+          local v = e and edit or r.key == "qb" and newBand or ready(r.key) and value(r.key)
+          lcd.drawText(66, y, v and valueText(r.key, v) or "-", e and INVERS + BLINK or 0)
         end
       end
     end
@@ -319,7 +357,24 @@ function command(cmd)
   end
 end
 
+-- Betaflight-Preset laden; menu.p[2] zeigt danach das Ergebnis
+function loadInfo()
+  if armed then note = "Erst disarmen!" return end
+  if not connected then note = "Keine Drohne verbunden" return end
+  local m = menu
+  bfLoad(m.p, function(err)
+    P = nil                       -- Namen und Profil neu lesen
+    if not err then note = "Geladen + gespeichert" return end
+    note = "Fehler: " .. err
+    m.p = { m.p[1], { "Nicht gespeichert.", "Akku ab und wieder", "an stellt den alten", "Stand her." }, m.p[3] }
+  end)
+end
+
 function handle(event, list)
+  if menu.id == "info" then
+    if event == EVT_VIRTUAL_ENTER then loadInfo() elseif event == EVT_VIRTUAL_EXIT then back() end
+    return
+  end
   local r = list[sel]
   local fwd = event == EVT_VIRTUAL_NEXT or event == EVT_VIRTUAL_NEXT_REPT
   local bwd = event == EVT_VIRTUAL_PREV or event == EVT_VIRTUAL_PREV_REPT
@@ -327,15 +382,23 @@ function handle(event, list)
     if fwd then change(r, 1) elseif bwd then change(r, -1)
     elseif event == EVT_VIRTUAL_ENTER then save(r)
     elseif event == EVT_VIRTUAL_EXIT then stopEdit() note = "Abgebrochen" end
+  elseif event == EVT_VIRTUAL_EXIT and stack[1] then
+    return back()
+  elseif #list == 0 then
+    return
   elseif fwd then
     sel = sel < #list and sel + 1 or 1
   elseif bwd then
     sel = sel > 1 and sel - 1 or #list
   elseif event == EVT_VIRTUAL_ENTER and r then
-    if r.preset then
+    if r.open then
+      return open(r.open)
+    elseif r.preset then
       startPreset(r.preset)
     elseif r.cmd then
       command(r.cmd)
+    elseif not ready(r.key) then
+      note = connected and "Noch nicht gelesen" or "Keine Drohne verbunden"
     elseif r.key == "qc" and V.band == 0 then
       note = "Erst Band waehlen"
     else
@@ -352,15 +415,15 @@ function run(event)
   receive()
   local busy = Q[1] and Q[1] ~= bgStep
   -- Waehrend ein Preset laeuft nicht aussteigen: sonst bliebe eine Testrate stehen
-  if event == EVT_VIRTUAL_EXIT and not edit and (not busy or not loaded) then return 2 end
+  if event == EVT_VIRTUAL_EXIT and not edit and not halt and (not loaded or not busy and not stack[1]) then return 2 end
   local list = rows()
   -- Drohne weg: VTX-Zeilen verschwinden. Cursor bleibt unten, und eine laufende
   -- Eingabe muss quittiert werden, sonst traefe das naechste ENT ein Preset.
   if sel > #list then
-    sel = #list
+    sel = math.max(1, #list)
     top = math.max(1, sel - 4)
   end
-  if edit and list[sel].key ~= editKey then
+  if edit and (list[sel].key ~= editKey or not ready(editKey)) then
     stopEdit()
     halt, note = true, "Drohne weg! ENT"
   end

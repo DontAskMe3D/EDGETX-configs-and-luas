@@ -4,7 +4,7 @@ Skripte und Einstellungen für Funken mit EdgeTX, sortiert nach Modell. Jede Fun
 
 | Funke | EdgeTX | Inhalt |
 | --- | --- | --- |
-| [Jumper T-Lite V2](jumper-tlite-v2) | 2.11.9 | ELRS Presets, Drohnenfinder, Modulumschaltung, WLAN/Bluetooth-Start, GPS-Logger |
+| [Jumper T-Lite V2](jumper-tlite-v2) | 2.11.9 | Flug-Presets, Drohnenfinder, Modulumschaltung, WLAN/Bluetooth-Start, GPS-Logger |
 
 Passende Betaflight-Presets: [betaflight-presets](https://github.com/DontAskMe3D/betaflight-presets)
 

@@ -1,6 +1,8 @@
--- TNS|ELRS Presets|TNE
--- Presets oben, alle Einstellungen offen darunter. Ein Preset setzt nur Werte,
--- danach laesst sich jede Zeile von Hand aendern.
+-- TNS|Flug-Presets|TNE
+-- Menue: Race / Freestyle / Long Range (Funk und Video), darunter die Untermenues
+--   Betaflight  Rate- und Tune-Profil waehlen, eigene Betaflight-Presets laden
+--   Funkmodul   alle ELRS-Werte von Hand        Video  Kanal und Leistung der Drohne
+-- Tasten: Rad = bewegen, ENT = oeffnen, RTN kurz = eine Ebene zurueck, RTN lang = beenden.
 -- Rate, Leistung, Antenne: im ELRS-Modul. VTX: direkt in Betaflight (MSP).
 
 ---------------------------------------------------------------- Zum Anpassen
@@ -27,15 +29,19 @@ local RATES = { "RACING", "FREESTYL", "CINEMA" }
 -- einzeln; benutzt wird danach die sparsame, fertig uebersetzte Fassung (.luac).
 local PARTS = { "/SCRIPTS/TOOLS/ELRSQ/pkern.lua", "/SCRIPTS/TOOLS/ELRSQ/pmenue.lua" }
 local env = setmetatable({ PRESETS = PRESETS, RATES = RATES }, { __index = _ENV })
-for _, p in ipairs(PARTS) do
+local BF = "/SCRIPTS/TOOLS/ELRSQ/pbf.lua"   -- laedt pmenue.lua erst bei Bedarf
+for _, p in ipairs({ PARTS[1], PARTS[2], BF }) do
   loadScript(p)
   collectgarbage()
 end
-for _, p in ipairs(PARTS) do
+function env.part(p)
   -- Nicht den env-Parameter von loadScript benutzen: der ist in EdgeTX kaputt
   local f = loadScript(p, "b")
   if not f then f = assert(loadScript(p)) end
   f(env)
+  f = nil
   collectgarbage()
 end
+env.part(PARTS[1])
+env.part(PARTS[2])
 return { run = env.run }

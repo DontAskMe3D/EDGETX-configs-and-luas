@@ -10,7 +10,7 @@ Passende Betaflight-Presets: [betaflight-presets](https://github.com/DontAskMe3D
 
 | Werkzeug | Aufgabe |
 | --- | --- |
-| **ELRS Presets** | Race, Freestyle oder Long Range auf Knopfdruck, darunter jede Einstellung einzeln |
+| **Flug-Presets** | Race, Freestyle oder Long Range auf Knopfdruck, dazu Betaflight-Presets und jede Einstellung einzeln |
 | **Finder Drohne** | Verlorene Drohne suchen: Töne nach Signalstärke, letzte Position, QR-Code fürs Handy |
 | **Finder Test** | Derselbe Finder mit erfundenem Absturz zum Ausprobieren, sendet nichts und lässt echte Daten in Ruhe |
 | **Spickzettel** | Drohnenklassen, Sendeleistungen, Flugzonen, Kontakte und Videokanäle ohne Internet: Deutschland, elf weitere Länder in Europa, USA, China und Türkei |
@@ -32,30 +32,42 @@ Für den Positionsspeicher zusätzlich im Modell unter **Display** eine Seite au
 
 EdgeTX sortiert die Liste nach dem Namen. Damit häufige Tools oben stehen, beginnen die Namen hier mit drei unsichtbaren Zeichen: ein Sortierbyte, dann `0x1F 0x12` (zeichnet an Position 18 weiter). Das ist für Schwarz-Weiß-Funken gedacht, Farbfunken zeigen dort womöglich Kästchen. Der Name darf dadurch höchstens 13 Zeichen haben. Tools ohne diese Zeichen landen am Ende der Liste.
 
-## ELRS Presets
+## Flug-Presets
 
-| Preset | Sendeleistung | Videosender |
-| --- | --- | --- |
-| Race | 25 mW | 25 mW |
-| Freestyle | 100 mW | stärkste Stufe |
-| Long Range | 100 mW | stärkste Stufe |
+![Flug-Presets](bilder/presets.png)
 
-Die Paketrate wählt das Skript passend zu Modul, Band und Empfänger. Die Werte stehen oben in `ELRS_Presets.lua` und lassen sich dort ändern.
+Die Datei heißt `ELRS_Presets.lua`. Drehrad bewegt, **ENT** öffnet, **RTN** kurz geht eine Ebene zurück, **RTN** lang beendet.
 
-Darunter stehen die Einzelwerte. Bei verbundener Drohne kommen dazu:
-
-| Zeile | Wirkung |
+| Punkt | Inhalt |
 | --- | --- |
-| **Rates** | Rate-Profil in Betaflight wechseln, zum Beispiel `1 RACING` |
-| **Tune** | PID-Profil in Betaflight wechseln |
-| **VTX Band, Kanal, Leist., Pit** | Videosender über Betaflight einstellen |
+| **Race** | Funke 25 mW, Videosender 25 mW |
+| **Freestyle** | Funke 100 mW, Videosender stärkste Stufe |
+| **Long Range** | Funke 100 mW, Videosender stärkste Stufe |
+| **Betaflight** | Rate- und Tune-Profil wechseln, Betaflight-Presets laden |
+| **Funkmodul** | Band, Rate, Telemetrie, Antenne, Schalter und Leistung einzeln |
+| **Video** | Band, Kanal, Leistung und Pit Mode der Drohne, Kanal an die Goggles senden |
 
-- Geschrieben wird nur im disarmten Zustand. Danach liest das Skript zurück und speichert.
+Die Paketrate wählt das Skript passend zu Modul, Band und Empfänger. Die Werte stehen oben in `ELRS_Presets.lua` und lassen sich dort ändern. Race, Freestyle und Long Range ändern Rates und Tune **nicht** mit.
+
+### Betaflight-Presets
+
+Die Werte stammen aus [betaflight-presets](https://github.com/DontAskMe3D/betaflight-presets).
+
+| Gruppe | Preset | Ab Betaflight |
+| --- | --- | --- |
+| Rates laden | Drei Profile (RACING, FREESTYL, CINEMA), Racing-Rates, Ruhig, Mobula8 | 4.4 |
+| Gaskurve | Race 25/65, wie ab Werk | 4.4 |
+| Extras | Akku-Ausgleich, Dynamic Idle, GPS-Rückkehr (nur Werte) | 4.4 |
+| Extras | Launch Control (nur Werte), Turtle-Stopp | 2026.12 |
+
+- Vor dem Laden zeigt eine Seite, was das Preset ändert. Erst **ENT** lädt es.
+- Das Skript liest den vorhandenen Block, ändert nur die genannten Werte und liest zur Kontrolle zurück. Gespeichert wird erst, wenn alles stimmt. Nach einem Fehler stellt Akku ab und an den alten Stand her.
+- Geschrieben wird nur im disarmten Zustand.
+- Schalter, Motoren, Kompass, Failsafe, OSD-Layouts und VTX-Tabelle stellt das Skript mit Absicht nicht um. Ein neuer Arm-Schalter könnte sonst sofort scharf machen. Dafür den Configurator nehmen.
 - Betaflight nennt nur den Namen des **aktiven** Profils. Beim Blättern kommen die Namen aus der Liste `RATES` in `ELRS_Presets.lua`, und das nur, wenn der aktive Name dazu passt.
 - „Stärkste Stufe“ richtet sich nach dem Namen in der VTX-Tabelle. Die Stufe `0` bei HDZero wird deshalb nie gewählt.
-- Die Presets ändern Rates und Tune **nicht** mit.
 
-Das Skript nutzt MSP über CRSF. Die Befehle sind im Quelltext von Betaflight 4.4.2, 2025.12.1 und 2026.12.1 nachgelesen.
+Das Skript nutzt MSP über CRSF. Die Befehle sind im Quelltext von Betaflight 4.4.1, 4.5.2, 2025.12.1 und 2026.12.1 nachgelesen und in einer Simulation geprüft.
 
 ## Trimmtasten
 
@@ -67,6 +79,8 @@ Drohnen brauchen keine Trimmung, die vier Wippen sind also frei. Kurz halten sta
 | Rechts hoch / runter | ELRS intern / extern |
 | Rechts nach rechts | Alles legal |
 | Links nach links | Finder |
+| Links nach rechts | Kanal 9 (AUX5) ein/aus, kurzer Druck |
+| Rechts nach links | Kanal 10 (AUX6) ein/aus, kurzer Druck |
 
 Bluetooth, WLAN und Modulwechsel sind gesperrt, solange ein Empfänger verbunden ist.
 
@@ -76,6 +90,9 @@ Einrichten im Modell (Mode 2):
 2. **Display:** Seite 3 auf **Script → tasten**.
 3. **Logikschalter L2 bis L7:** `AND`, beide Eingänge derselbe Trimmtaster (Thr hoch, Thr runter, Ele hoch, Ele runter, Ail rechts, Rud links), Dauer 1,5 s, Verzögerung 0,7 s. **L8:** `Sticky` ohne Eingänge, Dauer 0,5 s.
 4. **Spezialfunktionen:** L2 bis L7 auf **Set Screen 3**, L8 auf **Set Screen 0**.
+5. **Kanal 9 und 10:** Logikschalter L9 und L10 als `Sticky`, beide Eingänge derselbe Trimmtaster (Rud rechts, Ail links). Im Mixer Kanal 9 auf Quelle **L9** und Kanal 10 auf Quelle **L10** mit Gewicht 100. Töne: L9 und L10 mit **Bp3** (1x), !L9 und !L10 mit **Bp1** (!1x).
+
+Kanal 9 und 10 sind nach dem Einschalten immer aus. In Betaflight liegen sie auf AUX5 und AUX6. Die ELRS-Schaltermodi Hybrid und Wide übertragen sie, „Full Res 8ch“ nicht.
 
 ## Spickzettel
 

@@ -151,24 +151,29 @@ end
 -- Befehle ueber 255 gibt es nur im neueren Format MSPv2.
 function ask(typ, cmd, args, cb)
   local mine = { cmd = cmd, arg = typ == 0x7A and args[1], tries = 0, t = 0, isRead = typ == 0x7A }
+  local at                    -- naechstes Byte einer langen Nachricht, nil = alles gesendet
   return function()
     msp = mine
-    if mine.reply or now >= mine.t and mine.tries >= 7 then
+    if mine.reply or typ == 0x7C and armed or not at and now >= mine.t and mine.tries >= 7 then
       msp = nil
       cb(mine.reply)
       return true
     end
-    if now >= mine.t then
-      local d, crc = { FC, ME, 0x30 + mspSeq, #args, cmd }, bit32.bxor(#args, cmd)
-      if cmd > 255 then d = { FC, ME, 0x50 + mspSeq, 0, cmd % 256, bit32.rshift(cmd, 8), #args, 0 } end
-      for _, a in ipairs(args) do
-        d[#d + 1] = a
-        crc = bit32.bxor(crc, a)
-      end
-      if cmd < 256 then d[#d + 1] = crc end
+    if at or now >= mine.t then
+      local h, crc = { #args, cmd }, bit32.bxor(#args, cmd)
+      if cmd > 255 then h = { 0, cmd % 256, bit32.rshift(cmd, 8), #args, 0 } end
+      local n = #h + #args + (cmd < 256 and 1 or 0)
+      for i = 1, #args do crc = bit32.bxor(crc, args[i]) end
+      -- hoechstens 40 Byte je Funknachricht, das erste Stueck traegt die Startmarke 0x10
+      at = at or 1
+      local d = { FC, ME, (cmd > 255 and 0x40 or 0x20) + (at == 1 and 0x10 or 0) + mspSeq }
+      for i = at, math.min(n, at + 39) do d[#d + 1] = h[i] or args[i - #h] or crc end
       if push(typ, d) then
-        mspSeq = (mspSeq + 1) % 16
-        mine.tries, mine.t = mine.tries + 1, now + (cmd == 250 and 300 or 150)
+        mspSeq, at = (mspSeq + 1) % 16, at + 40
+        if at > n then
+          at, mine.tries = nil, mine.tries + 1
+          mine.t = now + (cmd == 250 and 300 or 150 + 3 * n)
+        end
       end
     end
   end
@@ -384,6 +389,28 @@ function onField(d)
   end
 end
 
+-- Antwort von Betaflight; lange kommen in mehreren Stuecken mit fortlaufender Nummer
+function onMsp(d)
+  local from, seq = 4, d[3] % 16
+  if bit32.btest(d[3], 0x10) then
+    local v2 = bit32.btest(d[3], 0x40)
+    msp.got = msp.cmd == (d[5] or 0) + (v2 and 256 * (d[6] or 0) or 0) and {} or nil
+    msp.len = v2 and d[7] or d[4]
+    from = v2 and 9 or 6
+  elseif seq ~= msp.seq then
+    msp.got = nil
+  end
+  local r = msp.got
+  if not r then return end
+  msp.seq = (seq + 1) % 16
+  for i = from, #d do
+    if #r < msp.len then r[#r + 1] = d[i] end
+  end
+  if #r < msp.len then return end
+  -- Lesen: mehr als 1 Byte (sonst abgelehnt) und zur gefragten Stufe passend
+  if not msp.isRead or #r > 1 and (not msp.arg or r[1] == msp.arg) then msp.reply = r end
+end
+
 function receive()
   local cmd, d = crossfireTelemetryPop()
   while cmd do
@@ -405,12 +432,8 @@ function receive()
       note = "Lade..."
       for id = 1, count do Q[#Q + 1] = read(id) end
       Q[#Q + 1] = call(function() loaded, note = true, "ENT: waehlen" end)
-    elseif cmd == 0x7B and msp and d[1] == ME and d[2] == FC and bit32.btest(d[3], 0x10)
-      and msp.cmd == d[5] + (bit32.btest(d[3], 0x40) and 256 * (d[6] or 0) or 0) then
-      local r, v2 = {}, msp.cmd > 255
-      for i = 1, v2 and d[7] or d[4] do r[i] = d[(v2 and 8 or 5) + i] end
-      -- Lesen: mehr als 1 Byte (sonst abgelehnt) und zur gefragten Stufe passend
-      if not msp.isRead or #r > 1 and (not msp.arg or r[1] == msp.arg) then msp.reply = r end
+    elseif cmd == 0x7B and msp and d[1] == ME and d[2] == FC then
+      onMsp(d)
     end
     cmd, d = crossfireTelemetryPop()
   end

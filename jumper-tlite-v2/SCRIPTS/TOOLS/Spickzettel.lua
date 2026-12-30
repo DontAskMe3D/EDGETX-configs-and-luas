@@ -6,6 +6,8 @@
 --   #Text        Zwischenueberschrift im Text
 --   _            Leerzeichen, an dem nicht umgebrochen wird
 --   ~ und |      hier darf ein langes Wort umbrechen (mit und ohne Bindestrich)
+-- Tasten: Rad = blaettern, ENT = hinein, RTN kurz = eine Ebene zurueck (merkt sich die
+-- Stelle), RTN lang = ganz beenden.
 -- Im Speicher sind nur das Verzeichnis einer Datei und der offene Text.
 
 local DIR = "/SCRIPTS/TOOLS/REGELN/"
@@ -127,7 +129,8 @@ local function enter()
 end
 
 local function back()
-  local old = table.remove(stack)
+  local old = stack[#stack] -- EdgeTX hat auf Schwarz-Weiss-Funken keine table-Bibliothek
+  stack[#stack] = nil
   lines = nil
   collectgarbage()
   if index(old[1]) then
